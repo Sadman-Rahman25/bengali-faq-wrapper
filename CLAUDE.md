@@ -302,7 +302,9 @@ F-39 and F-41; the owner re-approved their English the same day
 
 ## The repo (2026-12-19)
 
-Private: github.com/Sadman-Rahman25/bengali-faq-wrapper (the owner chose a
-private repo; the deploy bundle carries the manual text). `.env`,
+github.com/Sadman-Rahman25/bengali-faq-wrapper. Created private; made
+PUBLIC the same day at the owner's request, like the RAG repo (which already
+ships the same manual chunks in deploy/). The deploy bundle carries the
+manual text, so it is readable by anyone. `.env`,
 `.streamlit/secrets.toml` and `out/` are ignored; the deploy bundle's FAQ
 vectors (`deploy/out/faq_match/*.npz`) are tracked, other `*.npz` are not.
