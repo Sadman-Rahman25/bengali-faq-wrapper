@@ -1,0 +1,35 @@
+# Streamlit's OWN widgets. assets/theme.css (bound by ui_theme.py) styles the
+# page AND, since the light/dark switch (journal 4m), overrides the widgets'
+# colours per session. This file is the floor underneath that: what a widget
+# looks like before the stylesheet arrives, and for anything it does not
+# reach.
+#
+# WHY base IS PINNED TO light. With no theme configured Streamlit follows
+# the browser's prefers-color-scheme, so the same page renders light for one
+# viewer and dark for another. Measured 20 Sep 2026 on the real page, the
+# text input's wrapper:
+#
+#   prefers-color-scheme: light   ->  rgb(240, 242, 246)
+#   prefers-color-scheme: dark    ->  rgb(38, 39, 48)     <- the black bar
+#
+# The page's own colours did NOT follow that preference, so a viewer on a
+# dark OS got near-black widgets sitting in a white page. Pinning light makes
+# the OS irrelevant; the in-page switch is now the only thing that changes
+# the theme, and it changes the page and the widgets together.
+#
+# WHY THE SWITCH IS NOT THIS FILE. This is server configuration, shared by
+# every session. Flipping it for one viewer would flip it for everyone
+# connected, so per-session dark mode lives in the stylesheet instead.
+#
+# THE LIGHT THEME'S VALUES (ui_theme.THEMES["light"], Direction B):
+# primaryColor is "brand", textColor "ink", secondaryBackgroundColor
+# "surface-2" -- this file is read before any Python runs, so it cannot
+# import them; keep them in step by hand. Primary BUTTONS do not use
+# primaryColor as their fill: white on #EC008C is 4.25:1, so the stylesheet
+# fills them with the deep magenta #B8006B instead.
+[theme]
+base = "light"
+primaryColor = "#EC008C"
+backgroundColor = "#FFFFFF"
+secondaryBackgroundColor = "#F3F0F4"
+textColor = "#231F20"

@@ -1,0 +1,51 @@
+.env
+# Streamlit's own key file: the deployed app reads its keys from it (or from
+# the Cloud's Secrets box). secrets.toml.example is the tracked template.
+.streamlit/secrets.toml
+.venv/
+__pycache__/
+ocr_gold/runs/
+
+# source documents -- kept outside version control
+data/raw/
+*.pdf
+*.docx
+# ...except blank forms the app offers for download (e.g. the travelling
+# bill in the FAQ). A form carries no manual text.
+!assets/forms/*.pdf
+# ...and the editable Word forms that replaced them (2026-12-10).
+!assets/forms/*.docx
+
+# generated artefacts: all regenerable from data/raw + the scripts, and they
+# change on every pipeline run. ~15MB if tracked.
+data/processed/*
+# ...except the chunk manifest. gold/ cites chunk_ids and data/processed is
+# not tracked, so without this a clone cannot verify a single source_ref.
+# It carries ids, shas and headings only -- no body, so the manuals stay out.
+!data/processed/chunk_manifest.json
+# the root's out/ only: deploy/out/ is the deploy bundle (deploy_data.py)
+/out/
+check_*.html
+headings_*.md
+audit_*.csv
+bucket_*.json
+
+# the quiz build's record of what it sent the model: the FULL TEXT of the
+# manual chunks it used. Manual bodies stay out of git (see data/processed
+# above), and the data-protection decision is still pending.
+quiz/_sent_to_model.jsonl
+
+# full-size photo originals: large, and the app serves the web versions in
+# assets/ (e.g. assets/brac-members.webp), which ARE tracked.
+assets/originals/
+
+# test and build leftovers; the FAQ matcher's vectors are rebuilt on the
+# first question (one Gemini embedding call), so they are not tracked
+*.pyc
+.pytest_cache/
+*.npz
+.claude/settings.local.json
+# ...except the deploy bundle's FAQ vectors (deploy_data.py), as the RAG
+# repo ships them: the deployed app then needs no embedding call to match
+# its first FAQ question. Vectors of the 48 FAQ questions only.
+!deploy/out/faq_match/*.npz

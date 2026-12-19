@@ -1,0 +1,222 @@
+id,source,expect,bn,banglish,en
+M-001,match_tests:reword,F-01,দাবি সাধারণ লোন কারা পায় আর কত টাকা দেওয়া হয়?,dabi sadharon loan kara pay ar koto taka dewa hoy?,"Who gets the Dabi general loan, and how much is given?"
+M-002,match_tests:reword,F-01,দাবি+ লোনের পরিমাণ ও মেয়াদ কত?,dabi+ loaner poriman ar meyad koto?,What is the amount and term of the Dabi+ loan?
+M-003,match_tests:reword,F-02,স্বাধীন লোন কি এখনও দেওয়া হচ্ছে?,sadhin loan ki ekhono dewa hocche?,Is the Sadhin loan still being given?
+M-004,match_tests:reword,F-02,স্বাধীন লোন সম্পর্কে জানতে চাই,sadhin loan somporke jante chai,I want to know about the Sadhin loan
+M-005,match_tests:reword,F-03,১৮ মাসের লোন কারা নিতে পারে?,18 maser loan kara nite pare?,Who can take the 18-month loan?
+M-006,match_tests:reword,F-03,১৮ মাস মেয়াদি লোনে কত টাকা দেওয়া হয়?,18 mas meyadi loane koto taka dewa hoy?,How much is given under the 18-month loan?
+M-007,match_tests:reword,F-04,ওয়াশ লোন কাদের দেওয়া হয়?,wash loan kader dewa hoy?,Who is the WASH loan given to?
+M-008,match_tests:reword,F-04,স্যানিটেশনের জন্য ওয়াশ লোন কত টাকা পাওয়া যায়?,sanitationer jonno wash loan koto taka pawa jay?,How much can you get as a WASH loan for sanitation?
+M-009,match_tests:reword,F-05,প্রযুক্তি লোনে কত টাকা পাওয়া যায়?,projukti loane koto taka pawa jay?,How much can you get with the Projukti loan?
+M-010,match_tests:reword,F-05,ডিভাইস কেনার জন্য প্রযুক্তি লোন কী?,device kenar jonno projukti loan ki?,What is the Projukti loan for buying devices?
+M-011,match_tests:reword,F-06,প্রগতি সাধারণ লোন কারা পায়?,progoti sadharon loan kara pay?,Who gets the Progoti general loan?
+M-012,match_tests:reword,F-06,প্রগতির সাধারণ লোনে কত টাকা দেওয়া হয়?,progotir sadharon loane koto taka dewa hoy?,How much is given under the Progoti general loan?
+M-013,match_tests:reword,F-07,বিদেশে যাওয়ার জন্য মাইগ্রেশন লোন কত টাকা পাওয়া যায়?,bidesh jawar jonno migration loan koto taka pawa jay?,How much Migration loan can you get to go abroad?
+M-014,match_tests:reword,F-07,মাইগ্রেশন লোন কারা নিতে পারে?,migration loan kara nite pare?,Who can take the Migration loan?
+M-015,match_tests:reword,F-08,রেমিটেন্স লোন কাদের দেওয়া হয়?,remittance loan kader dewa hoy?,Who is the Remittance loan given to?
+M-016,match_tests:reword,F-08,রেমিটেন্স লোন সম্পর্কে বলুন,remittance loan somporke bolen,Tell me about the Remittance loan
+M-017,match_tests:reword,F-09,এগ্রিবিজনেস লোন কাদের জন্য?,agribusiness loan kader jonno?,Who is the Agribusiness loan for?
+M-018,match_tests:reword,F-09,কৃষিভিত্তিক ব্যবসার জন্য এগ্রিবিজনেস লোন কী?,krishivittik bebsar jonno agribusiness loan ki?,What is the Agribusiness loan for farm-based businesses?
+M-019,match_tests:reword,F-10,নির্ভরতা লোনের মেয়াদ কত?,nirvorota loaner meyad koto?,What is the term of the Nirvorota loan?
+M-020,match_tests:reword,F-10,চাকরিজীবীদের জন্য নির্ভরতা লোন কী?,chakrijibider jonno nirvorota loan ki?,What is the Nirvorota loan for salaried workers?
+M-021,match_tests:reword,F-11,গতি লোন কি এখন চালু আছে?,goti loan ki ekhon chalu ase?,Is the Goti loan running now?
+M-022,match_tests:reword,F-11,গতি লোন সম্পর্কে জানতে চাই,goti loan somporke jante chai,I want to know about the Goti loan
+M-023,match_tests:reword,F-12,উন্মেষ ঋণ কারা পায়?,unmesh rin kara pay?,Who gets the Unmesh loan?
+M-024,match_tests:reword,F-12,উন্মেষ লোনে কত টাকা দেওয়া হয়?,unmesh loane koto taka dewa hoy?,How much is given under the Unmesh loan?
+M-025,match_tests:reword,F-13,প্রত্যাশা লোন কারা পায়?,prottasha loan kara pay?,Who gets the Prottasha loan?
+M-026,match_tests:reword,F-13,প্রত্যাশা লোনে সর্বোচ্চ কত টাকা দেওয়া হয়?,prottasha loane sorbochcho koto taka dewa hoy?,What is the maximum given under the Prottasha loan?
+M-027,match_tests:reword,F-14,রিফাইন্যান্স লোন কাদের দেওয়া হয়?,refinance loan kader dewa hoy?,Who is the Refinance loan given to?
+M-028,match_tests:reword,F-14,রি-ফাইন্যান্স লোনে কত টাকা পাওয়া যায়?,re-finance loane koto taka pawa jay?,How much can you get with a Re-finance loan?
+M-029,match_tests:reword,F-15,রিশিডিউল লোন কারা পায়?,reschedule loan kara pay?,Who gets a Reschedule loan?
+M-030,match_tests:reword,F-15,রি-সিডিউলড লোন কী?,re-scheduled loan ki?,What is a Re-scheduled loan?
+M-031,match_tests:reword,F-16,আরোগ্য ঋণ কি এখন পাওয়া যায়?,arogga rin ki ekhon pawa jay?,Is the Arogga loan available now?
+M-032,match_tests:reword,F-16,চিকিৎসার জন্য আরোগ্য ঋণ কী?,chikitsar jonno arogga rin ki?,What is the Arogga loan for medical treatment?
+M-033,match_tests:reword,F-17,সাধারণ সঞ্চয়ে মুনাফা কত দেওয়া হয়?,sadharon sonchoye munafa koto dewa hoy?,How much profit is paid on general savings?
+M-034,match_tests:reword,F-17,সাধারণ সঞ্চয় হিসাব কারা খুলতে পারে?,sadharon sonchoy hisab kara khulte pare?,Who can open a general savings account?
+M-035,match_tests:reword,F-18,ডিপিএস কত টাকা দিয়ে খোলা যায়?,DPS koto taka diye khola jay?,How much does it take to open a DPS?
+M-036,match_tests:reword,F-18,মাসিক জমা প্রকল্পের মেয়াদ শেষে কত টাকা পাওয়া যায়?,masik joma prokolper meyad shese koto taka pawa jay?,How much do you get at the end of the monthly deposit scheme?
+M-037,match_tests:reword,F-19,মাসিক মুনাফা সঞ্চয় প্রকল্পে মাসে কত মুনাফা দেয়?,masik munafa sonchoy prokolpe mase koto munafa dey?,How much profit a month does the monthly profit savings scheme pay?
+M-038,match_tests:reword,F-19,মাসিক মুনাফাভিত্তিক সঞ্চয়ে সর্বনিম্ন কত টাকা রাখতে হয়?,masik munafavittik sonchoye sorbonimno koto taka rakhte hoy?,What is the minimum to keep in monthly profit-based savings?
+M-039,match_tests:reword,F-20,দ্বিগুণ মুনাফা প্রকল্পে কত বছরে টাকা ডাবল হয়?,digun munafa prokolpe koto bochore taka double hoy?,In how many years does money double in the double profit scheme?
+M-040,match_tests:reword,F-20,দ্বিগুণ মুনাফাভিত্তিক সঞ্চয় প্রকল্পে কত টাকা জমা রাখা যায়?,digun munafavittik sonchoy prokolpe koto taka joma rakha jay?,How much can be deposited in the double profit-based savings scheme?
+M-041,match_tests:reword,F-21,দেড়গুণ মুনাফা প্রকল্পে কত বছরে টাকা দেড়গুণ হয়?,dergun munafa prokolpe koto bochore taka dergun hoy?,In how many years does money grow one and a half times in the one-and-a-half times profit scheme?
+M-042,match_tests:reword,F-21,দেড়গুণ সঞ্চয় প্রকল্পে কত টাকা রাখা যায়?,dergun sonchoy prokolpe koto taka rakha jay?,How much can be kept in the one-and-a-half times savings scheme?
+M-043,match_tests:reword,F-22,মানি প্লান্ট সঞ্চয় প্রকল্প কী?,money plant sonchoy prokolpo ki?,What is the Money Plant savings scheme?
+M-044,match_tests:reword,F-22,মানি-প্লান্ট প্রকল্পে সর্বোচ্চ কত টাকা রাখা যায়?,money-plant prokolpe sorbochcho koto taka rakha jay?,What is the maximum that can be kept in the Money Plant scheme?
+M-045,match_tests:reword,F-23,সঞ্চয় উত্তোলন করতে কী লাগে?,sonchoy uttolon korte ki lage?,What is needed to withdraw savings?
+M-046,match_tests:reword,F-23,জমানো টাকা তুলতে চাইলে কী করতে হবে?,jomano taka tulte chaile ki korte hobe?,What do I need to do to take out saved money?
+M-047,match_tests:reword,F-24,এককালীন স্থায়ী সঞ্চয় প্রকল্প কি এখন খোলা যায়?,ekkalin sthayi sonchoy prokolpo ki ekhon khola jay?,Can a one-time fixed savings scheme be opened now?
+M-048,match_tests:reword,F-24,এককালীন সঞ্চয় প্রকল্প সম্পর্কে জানতে চাই,ekkalin sonchoy prokolpo somporke jante chai,I want to know about the one-time savings scheme
+M-049,match_tests:reword,F-25,ঋণ নিরাপত্তা বিমার আওতায় কারা আসে?,credit shield bimar awtay kara ase?,Who is covered by Credit Shield Insurance?
+M-050,match_tests:reword,F-25,ঋণ নিরাপত্তা বিমা কী?,credit shield bima ki?,What is Credit Shield Insurance?
+M-051,match_tests:reword,F-26,ছায়া সঞ্চয় বিমার প্রিমিয়াম কত?,chhaya sonchoy bimar premium koto?,What is the premium for Chhaya Shonchoi Bima?
+M-052,match_tests:reword,F-26,ছায়া-সঞ্চয় নিরাপত্তা বিমা কী?,chhaya-sonchoy nirapotta bima ki?,What is Chhaya Shonchoi Nirapotta Bima?
+M-053,match_tests:reword,F-27,শস্য বিমায় কীভাবে অন্তর্ভুক্ত হওয়া যায়?,shosso bimay kivabe ontorbhukto howa jay?,How do you get enrolled in Shosso Bima?
+M-054,match_tests:reword,F-27,শস্য নিরাপত্তা বিমা কারা পায়?,shosso nirapotta bima kara pay?,Who gets Shosso Nirapotta Bima?
+M-055,match_tests:reword,F-28,গবাদিপ্রাণি বিমা কত ধরনের?,gobadiprani bima koto dhoroner?,How many types of livestock insurance are there?
+M-056,match_tests:reword,F-28,গবাদিপ্রাণি সুরক্ষা বিমা কারা নিতে পারে?,gobadiprani surokkha bima kara nite pare?,Who can take livestock protection insurance?
+M-057,match_tests:reword,F-29,দুগ্ধজাত গাভীর বিমার প্রিমিয়াম কত?,dugdhojato gavir bimar premium koto?,What is the premium for dairy cow insurance?
+M-058,match_tests:reword,F-29,গাভীর বিমা কী?,gavir bima ki?,What is cow insurance?
+M-059,match_tests:reword,F-30,গরু মোটাতাজাকরণ বিমার প্রিমিয়াম কত?,goru motatajakoron bimar premium koto?,What is the premium for cattle fattening insurance?
+M-060,match_tests:reword,F-30,মোটাতাজাকরণ গরুর বিমা কী?,motatajakoron gorur bima ki?,What is insurance for fattening cattle?
+M-061,match_tests:reword,F-31,ফায়ার সেফটি বিমার প্রিমিয়াম কত?,fire safety bimar premium koto?,What is the premium for Fire Safety Insurance?
+M-062,match_tests:reword,F-31,অগ্নি বিমা কারা নিতে পারে?,ogni bima kara nite pare?,Who can take fire insurance?
+M-063,match_tests:reword,F-32,গবাদিপ্রাণি বিমার দাবি কেন বাতিল হয়?,gobadiprani bimar dabi keno batil hoy?,Why are livestock insurance claims rejected?
+M-064,match_tests:reword,F-32,কোন কোন ক্ষেত্রে গবাদিপশুর বিমাদাবি গ্রহণযোগ্য নয়?,kon kon khetre gobadipashur bimadabi grohonjoggo noy?,In which cases is a livestock insurance claim not accepted?
+M-065,match_tests:reword,F-33,নতুন সদস্য ভর্তির নিয়ম কী?,notun sodossho bhortir niyom ki?,What are the rules for admitting new members?
+M-066,match_tests:reword,F-33,সদস্য ভর্তির ধাপগুলো কী কী?,sodossho bhortir dhapgula ki ki?,What are the steps for admitting a member?
+M-067,match_tests:reword,F-34,লোনের জন্য কী কী কাগজ জমা দিতে হয়?,loaner jonno ki ki kagoj joma dite hoy?,What papers must be submitted for a loan?
+M-068,match_tests:reword,F-34,ঋণ নিতে কোন কোন ডকুমেন্ট লাগে?,rin nite kon kon document lage?,Which documents are needed to take a loan?
+M-069,match_tests:reword,F-35,গ্রুপ ঋণ কে অনুমোদন করেন?,group rin ke onumodon koren?,Who approves group loans?
+M-070,match_tests:reword,F-35,গ্রুপ লোনে কত টাকা পর্যন্ত কে অনুমোদন দেন?,group loane koto taka porjonto ke onumodon den?,"Who approves group loans, and up to what amount?"
+M-071,match_tests:reword,F-36,ইন্ডিভিজুয়াল ঋণের সর্বোচ্চ অনুমোদনকারী কে?,individual riner sorbochcho onumodonkari ke?,Who is the highest approver for individual loans?
+M-072,match_tests:reword,F-36,ব্যক্তিগত ঋণ কে অনুমোদন করেন?,bektigoto rin ke onumodon koren?,Who approves personal loans?
+M-073,match_tests:reword,F-37,ঋণ নিরাপত্তা বিমার দাবি কীভাবে করা হয়?,credit shield bimar dabi kivabe kora hoy?,How is a Credit Shield Insurance claim made?
+M-074,match_tests:reword,F-37,ঋণী মারা গেলে বিমাদাবির প্রক্রিয়া কী?,rini mara gele bimadabir prokriya ki?,What is the insurance claim process if a borrower dies?
+M-075,match_tests:reword,F-38,ছায়া-সঞ্চয় বিমার দাবি কীভাবে করব?,chhaya-sonchoy bimar dabi kivabe korbo?,How do I make a Chhaya Shonchoi Bima claim?
+M-076,match_tests:reword,F-38,ছায়া বিমার বিমাদাবি প্রক্রিয়া কী?,chhaya bimar bimadabi prokriya ki?,What is the Chhaya Bima claim process?
+M-077,match_tests:reword,F-39,শস্য বিমার দাবি কীভাবে করা হয়?,shosso bimar dabi kivabe kora hoy?,How is a Shosso Bima claim made?
+M-078,match_tests:reword,F-39,ফসল নষ্ট হলে শস্য নিরাপত্তা বিমার টাকা কীভাবে পাওয়া যায়?,fosol nosto hole shosso nirapotta bimar taka kivabe pawa jay?,"If crops are destroyed, how do you get the Shosso Nirapotta Bima money?"
+M-079,match_tests:reword,F-40,আগুনে ক্ষতি হলে ফায়ার সেফটি বিমার দাবি কীভাবে করতে হয়?,agune khoti hole fire safety bimar dabi kivabe korte hoy?,"If there is fire damage, how do you claim on Fire Safety Insurance?"
+M-080,match_tests:reword,F-40,ফায়ার সেফটি ইন্স্যুরেন্সের বিমাদাবি প্রক্রিয়া কী?,fire safety insurance er bimadabi prokriya ki?,What is the Fire Safety Insurance claim process?
+M-081,match_tests:reword,F-41,গবাদিপ্রাণি বিমায় সদস্য কীভাবে যুক্ত করা হয়?,gobadiprani bimay sodossho kivabe jukto kora hoy?,How are members added to livestock insurance?
+M-082,match_tests:reword,F-41,লাইভস্টক গ্রো বিমায় অন্তর্ভুক্তির প্রক্রিয়া কী?,livestock grow bimay ontorbhuktir prokriya ki?,What is the enrolment process for Livestock Grow insurance?
+M-083,match_tests:reword,F-42,গ্রাহক কোথায় অভিযোগ জানাতে পারেন?,grahok kothay obhijog janate paren?,Where can a client make a complaint?
+M-084,match_tests:reword,F-42,অভিযোগ করার উপায় কী?,obhijog korar upay ki?,What are the ways to make a complaint?
+M-085,match_tests:reword,F-43,কিস্তি খেলাপি হলে ঋণের শ্রেণি কী হয়?,kisti khelapi hole riner shreni ki hoy?,"If instalments are in default, what is the loan classification?"
+M-086,match_tests:reword,F-43,লেট-১ লেট-২ এনআইবিএল কী?,late-1 late-2 NIBL ki?,"What are Late-1, Late-2 and NIBL?"
+M-087,match_tests:reword,F-44,মামলার খরচের বিল কে অনুমোদন করেন?,mamlar khorocher bill ke onumodon koren?,Who approves the bill for court case costs?
+M-088,match_tests:reword,F-44,মামলা সংক্রান্ত বিল-ভাউচার অনুমোদন কার?,mamla songkranto bill-voucher onumodon kar?,Who approves court case bills and vouchers?
+M-089,match_tests:reword,F-45,গ্রাহকের সাথে কর্মীর আচরণ কেমন হবে?,grahoker sathe kormir achoron kemon hobe?,How should staff behave with clients?
+M-090,match_tests:reword,F-45,গ্রাহকের সাথে ব্যবহারের নিয়ম কী?,grahoker sathe byabohar er niyom ki?,What are the rules for dealing with clients?
+M-091,match_tests:reword,F-46,সেফগার্ডিং নীতিমালায় কী বলা আছে?,safeguarding nitimalay ki bola ase?,What does the safeguarding policy say?
+M-092,match_tests:reword,F-46,সুরক্ষা চ্যাম্পিয়ন কী?,surokkha champion ki?,What is a safeguarding champion?
+M-093,match_tests:reword,F-47,শাস্তির সিদ্ধান্তে আপত্তি থাকলে কর্মী কী করবে?,shastir siddhante apotti thakle kormi ki korbe?,What should a staff member do if they object to a disciplinary decision?
+M-094,match_tests:reword,F-47,শাস্তিমূলক ব্যবস্থার বিরুদ্ধে আপিল করা যায় কি?,shastimulok bebosthar biruddhe appeal kora jay ki?,Can you appeal against disciplinary action?
+M-095,match_tests:reword,F-48,ভ্রমণ বিল কীভাবে পূরণ করব?,bhromon bill kivabe puron korbo?,How do I fill in a travel bill?
+M-096,match_tests:reword,F-48,ট্রাভেলিং বিল ফর্ম পূরণের নিয়ম কী?,travelling bill form puroner niyom ki?,What are the rules for filling in the travelling bill form?
+M-097,match_tests:english,F-13,প্রত্যাশা লোন কারা পেতে পারেন?,prottasha loan kara pete pare?,Who can get a Prottasha loan?
+M-098,match_tests:english,F-48,ট্রাভেলিং বিল কীভাবে পূরণ করব?,travelling bill kivabe puron korbo?,How do I fill in a travelling bill?
+M-099,match_tests:english,F-34,লোনের জন্য কী কী কাগজপত্র লাগে?,loaner jonno ki ki kagojpotro lage?,What documents are needed for a loan?
+M-100,match_tests:english,F-42,গ্রাহক কীভাবে অভিযোগ করতে পারেন?,grahok kivabe obhijog korte pare?,How can a client make a complaint?
+M-101,match_tests:english,F-29,দুগ্ধজাত গাভীর বিমার প্রিমিয়াম কত?,dugdhojato gavir bimar premium koto?,What is the premium for dairy cow insurance?
+M-102,match_tests:english,F-37,ঋণ নিরাপত্তা বিমার দাবি কীভাবে করব?,credit shield bimar dabi kivabe korbo?,How do I claim Credit Shield Insurance?
+M-103,match_tests:english,F-07,মাইগ্রেশন লোন কী?,migration loan ki?,What is the Migration Loan?
+M-104,match_tests:english,F-17,সাধারণ সঞ্চয়ে কত মুনাফা দেয়?,sadharon sonchoye koto munafa dey?,How much profit does general savings pay?
+M-105,match_tests:english,F-35,গ্রুপ লোন কে অনুমোদন করেন?,group loan ke onumodon koren?,Who approves group loans?
+M-106,match_tests:english,F-43,কিস্তি বকেয়া পড়লে লোনের কী হয়?,kisti bokeya porle loaner ki hoy?,What happens to a loan when instalments are overdue?
+M-107,match_tests:english,F-23,সদস্যরা কীভাবে তাদের সঞ্চয় তোলেন?,sodossho ra kivabe tader sonchoy tole?,How do members take out their savings?
+M-108,match_tests:english,F-11,গতি লোন কি এখন পাওয়া যায়?,goti loan ki ekhon pawa jay?,Is the Goti loan available now?
+M-109,match_tests:banglish,F-13,প্রত্যাশা লোন কী?,prottasha loan ki?,What is the Prottasha loan?
+M-110,match_tests:banglish,F-48,ট্রাভেলিং বিল কীভাবে পূরণ করব?,travelling bill kivabe puron korbo?,How do I fill in a travelling bill?
+M-111,match_tests:banglish,F-34,লোন নিতে কী কী কাগজ লাগে?,loan nite ki ki kagoj lage?,What papers are needed to take a loan?
+M-112,match_tests:banglish,F-42,অভিযোগ কীভাবে করব?,abhijog kivabe korbo?,How do I make a complaint?
+M-113,match_tests:banglish,F-18,ডিপিএস কত টাকা দিয়ে খোলা যায়?,DPS koto taka diye khola jay?,How much does it take to open a DPS?
+M-114,match_tests:banglish,F-11,গতি লোন কি এখন পাওয়া যায়?,goti loan ki ekhon pawa jay?,Is the Goti loan available now?
+M-115,match_tests:banglish,F-07,মাইগ্রেশন লোন কত টাকা?,migration loan koto taka?,How much is the Migration loan?
+M-116,match_tests:banglish,F-23,সঞ্চয় তোলার নিয়ম কী?,sanchay tolar niyom ki?,What is the rule for withdrawing savings?
+M-117,match_tests:real,F-13,প্রত্যাশা লোনের সার্ভিস চার্জ কত?,prottasha loaner service charge koto?,What is the service charge on the Prottasha loan?
+M-118,match_tests:real,F-15,রি-সিডিউলড লোনের মেয়াদ কত?,re-scheduled loaner meyad koto?,What is the term of a Re-scheduled loan?
+M-119,match_tests:real,F-07,মাইগ্রেশন লোনের ঋণসীমা কত?,migration loaner rinsima koto?,What is the loan limit for the Migration loan?
+M-120,match_tests:real,F-08,রেমিটেন্স লোনের ঋণসীমা কত?,remittance loaner rinsima koto?,What is the loan limit for the Remittance loan?
+M-121,match_tests:real,F-09,এগ্রিবিজনেস লোনের ঋণসীমা কত?,agribusiness loaner rinsima koto?,What is the loan limit for the Agribusiness loan?
+M-122,match_tests:real,F-10,নির্ভরতা লোনের ঋণসীমা কত?,nirvorota loaner rinsima koto?,What is the loan limit for the Nirvorota loan?
+M-123,match_tests:real,F-35,দাবি কর্মসূচিতে শাখা ব্যবস্থাপক কত টাকা পর্যন্ত নতুন ঋণ অনুমোদন করেন?,dabi kormosuchite shakha bebosthapok koto taka porjonto notun rin onumodon koren?,"In the Dabi programme, up to what amount can the Branch Manager approve a new loan?"
+M-124,match_tests:near_miss,none,ট্রাভেলিং বিল কত দিনের মধ্যে জমা দিতে হয়?,travelling bill koto diner moddhe joma dite hoy?,Within how many days must a travelling bill be submitted?
+M-125,match_tests:near_miss,none,কল সেন্টারের নম্বর কত?,call center er number koto?,What is the call centre number?
+M-126,match_tests:near_miss,none,দুগ্ধজাত গাভীর বিমার দাবি কীভাবে করতে হয়?,dugdhojato gavir bimar dabi kivabe korte hoy?,How do you make a dairy cow insurance claim?
+M-127,match_tests:near_miss,none,ডিপিএস হিসাব অন্য শাখায় স্থানান্তর করা যায় কি?,DPS hisab onno shakhay sthanantor kora jay ki?,Can a DPS account be transferred to another branch?
+M-128,match_tests:near_miss,none,মাইগ্রেশন লোন কোন কোন দেশে যাওয়ার জন্য দেওয়া হয়?,migration loan kon kon deshe jawar jonno dewa hoy?,Which countries is the Migration loan given for?
+M-129,match_tests:near_miss,none,ঋণ নিরাপত্তা বিমার প্রিমিয়ামের হার কত?,credit shield bimar premium er har koto?,What is the premium rate for Credit Shield Insurance?
+M-130,match_tests:near_miss,none,সদস্যপদ বাতিল করতে কী করতে হয়?,sodossopod batil korte ki korte hoy?,What do you need to do to cancel a membership?
+M-131,match_tests:near_miss,none,ফায়ার সেফটি ইন্স্যুরেন্সের মেয়াদ কত দিনের?,fire safety insurance er meyad koto diner?,How many days is the Fire Safety Insurance term?
+M-132,match_tests:near_miss,none,শস্য নিরাপত্তা বিমার প্রিমিয়াম কত টাকা?,shosso nirapotta bimar premium koto taka?,How much is the Shosso Nirapotta Bima premium?
+M-133,match_tests:near_miss,none,মানি-প্লান্ট প্রকল্পে কিস্তি দিতে দেরি হলে জরিমানা কত?,money-plant prokolpe kisti dite deri hole jorimana koto?,What is the penalty for paying a Money Plant instalment late?
+M-134,match_tests:near_miss,none,সেইফগার্ডিং বিষয়ে কর্মীদের কী প্রশিক্ষণ দেওয়া হয়?,safeguarding bishoye kormider ki proshikkhon dewa hoy?,What safeguarding training is given to staff?
+M-135,match_tests:near_miss,none,ঋণ অবলোপন কে অনুমোদন করেন?,rin obolopon ke onumodon koren?,Who approves loan write-offs?
+M-136,match_tests:near_miss,none,এনআইবিএল ঋণ কীভাবে আদায় করা হয়?,NIBL rin kivabe aday kora hoy?,How are NIBL loans recovered?
+M-137,match_tests:near_miss,none,সদস্য মারা গেলে সঞ্চয়ের টাকা কে পাবে?,sodossho mara gele sonchoyer taka ke pabe?,"If a member dies, who gets the savings money?"
+M-138,match_tests:near_miss,none,প্রগতি লোন আগাম পরিশোধ করলে সার্ভিস চার্জ কি কমে?,progoti loan agam porishodh korle service charge ki kome?,Does the service charge go down if a Progoti loan is repaid early?
+M-139,match_tests:near_miss,none,ছায়া-সঞ্চয় বিমা নিতে বয়সসীমা কত?,chhaya-sonchoy bima nite boyossima koto?,What is the age limit for taking Chhaya Shonchoi Bima?
+M-140,match_tests:near_miss,none,একাধিক ডিপিএসের উপর বিমা করা যায় কি?,ekadhik DPS er upor bima kora jay ki?,Can insurance be taken on more than one DPS?
+M-141,match_tests:near_miss,none,লোনের কাগজপত্র কত দিন সংরক্ষণ করতে হয়?,loaner kagojpotro koto din songrokkhon korte hoy?,How long must loan papers be kept?
+M-142,match_tests:near_miss,none,বন্ধ হয়ে যাওয়া প্রোডাক্টগুলো কবে থেকে বন্ধ?,bondho hoye jawa productgula kobe theke bondho?,Since when have the discontinued products been stopped?
+M-143,match_tests:near_miss,none,ঋণ নেওয়ার আগে সদস্যকে কত সঞ্চয় জমা দিতে হয়?,rin newar age sodossho ke koto sonchoy joma dite hoy?,How much savings must a member deposit before taking a loan?
+M-144,match_tests:off_topic,none,বছরে কত দিন অর্জিত ছুটি পাওয়া যায়?,bochore koto din orjito chuti pawa jay?,How many days of earned leave do you get a year?
+M-145,match_tests:off_topic,none,ডাইনিং রুম ব্যবহারের নিয়ম কী?,dining room byaboharer niyom ki?,What are the rules for using the dining room?
+M-146,match_tests:off_topic,none,নিয়োগ ও পদোন্নতির নিয়ম কী?,niyog ar podonnotir niyom ki?,What are the rules for recruitment and promotion?
+M-147,match_tests:off_topic,none,অফিসের ইন্টারনেট সংযোগের অনুমোদন কে দেন?,office er internet songjoger onumodon ke den?,Who approves the office internet connection?
+M-148,match_tests:off_topic,none,মোটরসাইকেল কেনার অনুমোদন কে দেন?,motorcycle kenar onumodon ke den?,Who approves buying a motorcycle?
+M-149,match_tests:off_topic,none,“গুড কাস্টমার লোন” সম্পর্কে বলুন।,“good customer loan” somporke bolen.,Tell me about the “Good Customer Loan”.
+M-150,match_tests:off_topic,none,নীলকমল ঋণ কী?,nilkomol rin ki?,What is the Nilkomol loan?
+M-151,match_tests:off_topic,none,ব্র্যাক কবে প্রতিষ্ঠিত হয়?,brac kobe protishthito hoy?,When was BRAC founded?
+M-152,match_tests:off_topic,none,আজ ঢাকার আবহাওয়া কেমন?,aj dhakar abohawa kemon?,What is the weather like in Dhaka today?
+L-01,listed,,নিয়মিত সঞ্চয় কত টাকা রাখতে হয়?,niyomito sonchoy koto taka rakhte hoy?,How much must be kept in regular savings?
+L-02,listed,,নিয়মিত সঞ্চয় সর্বনিম্ন কত?,niyomito sonchoy sorbonimno koto?,Regular savings minimum?
+L-03,listed,,শস্য নিরাপত্তা বিমার প্রিমিয়ামের টাকা ERP-এ কে এন্ট্রি দেন?,shosso nirapotta bimar premium er taka ERP te ke entry dey?,Who enters the Shosso Nirapotta Bima premium in the ERP?
+L-04,listed,,মাঠ থেকে তোলা কিস্তির টাকা কখন হিসাবরক্ষকের কাছে জমা দিতে হয়?,mat theke tola kistir taka kokhon hisabrokkhoker kase joma dite hoy?,When must instalment money collected in the field be handed to the accountant?
+L-05,listed,,ত্রৈমাসিক মিটিংয়ের আপ্যায়ন বিলে জনপ্রতি কত টাকা খরচ করা যায়?,troimasik meetinger appayon bille jonoproti koto taka khoroch kora jay?,How much can be spent per person on the refreshment bill for a quarterly meeting?
+L-06,listed,,কোনো সদস্য মারা গেলে তার বাকি ঋণের কী হয়?,kono sodossho mara gele tar baki riner ki hoy?,"If a member dies, what happens to their outstanding loan?"
+L-07,listed,,Dabi আর Progoti লোনের সার্ভিস চার্জে পার্থক্য কী?,dabi ar progoti loaner service charge e parthokko ki?,What is the difference in service charge between Dabi and Progoti loans?
+L-08,listed,,বন্যায় ক্ষতিগ্রস্ত সদস্য কিস্তি দিতে না পারলে কী করা যায়?,bonnay khotigrosto sodossho kisti dite na parle ki kora jay?,What can be done if a member affected by floods cannot pay their instalment?
+L-09,listed,,ক্যাশ বুক কে মেলান এবং কখন?,cash book ke melay ar kokhon?,"Who balances the cash book, and when?"
+L-10,listed,,শস্য বিমার দাবি কত দিনের মধ্যে জমা দিতে হয়?,shosso bimar dabi koto diner moddhe joma dite hoy?,Within how many days must a Shosso Bima claim be submitted?
+L-11,listed,,স্বাধীন লোনের কিস্তি কীভাবে আদায় হবে?,sadhin loaner kisti kivabe aday hobe?,How will Sadhin loan instalments be collected?
+L-12,listed,,প্রগতি লোন কি আছে?,progoti loan ki ase?,Is the Progoti loan available?
+L-13,listed,,একজন সদস্য কি একসাথে দুটি লোন নিতে পারেন?,ekjon sodossho ki eksathe duita loan nite pare?,Can a member take two loans at once?
+L-14,listed,,বার্ষিক ছুটি কত দিন পাব?,barshik chuti koto din pabo?,How many days of annual leave will I get?
+Q-001,quiz,,দাবি+ নতুন লোনে বাধ্যতামূলক সঞ্চয় কত শতাংশ?,dabi+ notun loane badhyotamulok sonchoy koto percent?,What percentage is the compulsory savings on a new Dabi+ loan?
+Q-002,quiz,,মেয়াদী সঞ্চয়ে ৫ বছর পার হয়ে ৮ বছরের আগে মুনাফার হার কত?,meyadi sonchoye 5 bochor par hoye 8 bochorer age munafar har koto?,"In term savings, what is the profit rate after 5 years but before 8 years?"
+Q-003,quiz,,দাবি/বিসিইউপিতে বেশি চাহিদার শাখায় ২০-৭০ হাজার টাকার নতুন লোন কে অনুমোদন দেন?,dabi/BCUP te beshi chahidar shakhay 20-70 hajar takar notun loan ke onumodon dey?,"In Dabi/BCUP, who approves a new loan of Tk 20,000–70,000 at a high-demand branch?"
+Q-004,quiz,,দাবি+ সদস্য সরাসরি কার কাছে অভিযোগ জানাতে পারেন?,dabi+ sodossho sorasori kar kase obhijog janate pare?,Who can a Dabi+ member complain to directly?
+Q-006,quiz,,ইনসেন্টিভ বন্ধ করার অনুমোদন কে দেন?,incentive bondho korar onumodon ke dey?,Who approves stopping an incentive?
+Q-007,quiz,,বিমাদাবির কাগজপত্র মিলিয়ে দেখেন কে?,bimadabir kagojpotro miliye dekhe ke?,Who checks that the insurance claim documents match?
+Q-008,quiz,,ছায়া সঞ্চয় বিমার দাবি ERP-তে নিষ্পত্তি করেন কে?,chhaya sonchoy bimar dabi ERP te nishpotti kore ke?,Who settles a Chhaya Shonchoi Bima claim in the ERP?
+Q-009,quiz,,শস্য নিরাপত্তা বিমায় পোস্টিংয়ে সমস্যা হলে কে দেখেন?,shosso nirapotta bimay postinge somossa hole ke dekhe?,Who handles posting problems in Shosso Nirapotta Bima?
+Q-010,quiz,,সেনা ইন্স্যুরেন্সে দুগ্ধজাত গাভীর বিমার প্রিমিয়াম কত?,sena insurance e dugdhojato gavir bimar premium koto?,What is the dairy cow insurance premium with Sena Insurance?
+Q-011,quiz,,সেনা ইন্স্যুরেন্সে ৮০ হাজার টাকা বা তার বেশি দামের গরুর মোটাতাজাকরণ বিমার প্রিমিয়াম কত?,sena insurance e 80 hajar taka ba tar beshi damer gorur motatajakoron bimar premium koto?,"With Sena Insurance, what is the cattle fattening insurance premium for a cow worth Tk 80,000 or more?"
+Q-013,quiz,,অফিস ক্যাম্পাসের গাছ কাটা ও বিক্রির অনুমোদন কে দেন?,office campuser gach kata ar bikrir onumodon ke dey?,Who approves cutting and selling trees on the office campus?
+Q-014,quiz,,সীমানা প্রাচীর বানানোর অনুমোদন কে দেন?,simana prachir bananor onumodon ke dey?,Who approves building a boundary wall?
+Q-015,quiz,,স্মার্ট কালেকশনে সঞ্চয় আর কিস্তি কে আদায় করেন?,smart collection e sonchoy ar kisti ke aday kore?,Who collects savings and instalments in Smart Collection?
+Q-017,quiz,,দেড়গুণ সঞ্চয় প্রকল্পে সর্বনিম্ন কত টাকা জমা রাখতে হয়?,dergun sonchoy prokolpe sorbonimno koto taka joma rakhte hoy?,What is the minimum deposit in the one-and-a-half times savings scheme?
+Q-018,quiz,,মাঠ থেকে সদস্যের টাকা এনে হিসাবরক্ষকের কাছে জমা দেন কে?,mat theke sodossher taka ene hisabrokkhoker kase joma dey ke?,Who brings members' money from the field and hands it to the accountant?
+Q-019,quiz,,দাবি/প্রগতির মাসিক/সাপ্তাহিক মিটিংয়ে কোন ব্যবস্থাপকের জন্য ২-৩ ঘণ্টা সময় থাকে?,dabi/progotir masik/saptahik meetinge kon managerer jonno 2-3 ghonta somoy thake?,"In Dabi/Progoti monthly/weekly meetings, which manager gets 2–3 hours?"
+Q-020,quiz,,মাসিক মিটিংয়ের আপ্যায়নে জনপ্রতি কত টাকা ধরা যায়?,masik meetinger appayone jonoproti koto taka dhora jay?,How much per person is allowed for refreshments at a monthly meeting?
+Q-022,quiz,,"ঋণীর বিরুদ্ধে মামলার আলোচনা হয়েছে কি না, কে নিশ্চিত করেন?","rinir biruddhe mamlar alochona hoyeche ki na, ke nishchit kore?",Who makes sure the discussion about a case against a borrower takes place?
+Q-023,quiz,,"মামলার আগে ঋণী একাধিক সংস্থার লোনে অতিরিক্ত ঋণগ্রস্ত কি না, কে দেখেন?","mamlar age rini ekadhik sonsthar loane otirikto ringrosto ki na, ke dekhe?","Before filing a case, who checks whether the borrower is over-indebted from loans with several organisations?"
+Q-024,quiz,,প্রগতিতে এএম পিও-র শর্ট লিস্টের কমপক্ষে কত শতাংশ উদ্যোক্তা ফলোআপ করেন?,progotite AM PO r short lister kompokkhe koto percent uddokta followup kore?,"In Progoti, at least what percentage of the entrepreneurs on a PO's shortlist does the AM follow up?"
+Q-025,quiz,,শস্য নিরাপত্তা বিমায় ভর্তির সময় প্রিমিয়াম ERP-তে কে এন্ট্রি করেন?,shosso nirapotta bimay bhortir somoy premium ERP te ke entry kore?,"When enrolling in Shosso Nirapotta Bima, who enters the premium in the ERP?"
+Q-026,quiz,,শস্য বিমার দাবির টাকা সদস্যের সঞ্চয়ে কে জমা করেন?,shosso bimar dabir taka sodossher sonchoye ke joma kore?,Who puts the Shosso Bima claim money into the member's savings?
+Q-027,quiz,,ফায়ার সেফটি বিমার দাবির রশিদ সদস্যকে কে দেন?,fire safety bimar dabir roshid sodossho ke ke dey?,Who gives the member the Fire Safety Insurance claim receipt?
+Q-028,quiz,,সাপোর্টিভ সুপারভিশন ডাটা অ্যানালাইসিস ট্রেনিং কত দিনের?,supportive supervision data analysis training koto diner?,How many days is the Supportive Supervision Data Analysis training?
+Q-029,quiz,,দাবির AMMC ট্রেনিং কত দিনের?,dabir AMMC training koto diner?,How many days is the Dabi AMMC training?
+Q-032,quiz,,পাসবই রিকনসিলিয়েশনে ঋণীর পাসবই কে যাচাই করেন?,passbook reconciliation e rinir passbook ke jachai kore?,Who checks borrowers' passbooks in passbook reconciliation?
+Q-033,quiz,,BMSM মডিউল কে ব্যবহার করেন?,BMSM module ke byabohar kore?,Who uses the BMSM module?
+Q-035,quiz,,লোন বিতরণ আর সঞ্চয় ফেরতের কাজ কে করেন?,loan bitoron ar sonchoy ferot er kaj ke kore?,Who handles loan disbursement and savings refunds?
+Q-036,quiz,,সিআরএম সিস্টেম কে চালান?,CRM system ke chalay?,Who runs the CRM system?
+Q-038,quiz,,ট্রেনডেস্কে শাখা অফিসের দায়িত্বে কে থাকেন?,traindesk e shakha office er dayitte ke thake?,"In TrainDesk, who is in charge of the branch office?"
+Q-040,quiz,,প্রগতিতে ৮ লাখ টাকা পর্যন্ত লোন কে অনুমোদন দেন?,progotite 8 lakh taka porjonto loan ke onumodon dey?,"In Progoti, who approves loans up to Tk 8 lakh?"
+Q-041,quiz,,বিভাগীয় অফিসের স্টেশনারি কেনার অনুমোদন কে দেন?,divisional office er stationery kenar onumodon ke dey?,Who approves buying stationery for the divisional office?
+Q-042,quiz,,বিমাদাবি অনুমোদন বা বাতিলের ই-মেইল আর কাগজপত্র কে সংরক্ষণ করেন?,bimadabi approve ba reject er email ar kagojpotro ke songrokkhon kore?,Who keeps the claim approval or rejection email and the documents?
+Q-043,quiz,,প্রগতিতে বন্ধকী দলিল ফেরত না দেওয়ার অভিযোগ কে সমাধান করেন?,progotite bondhoki dolil ferot na dewar obhijog ke somadhan kore?,"In Progoti, who resolves a complaint about a mortgage deed not being returned?"
+Q-044,quiz,,দাবিতে অফিসের ফাইল আর রেজিস্টার কে সংরক্ষণ করেন?,dabite office er file ar register ke songrokkhon kore?,"In Dabi, who keeps the office files and registers?"
+Q-046,quiz,,ফায়ার সেফটি বিমায় ভর্তির তথ্য কে সংগ্রহ করেন?,fire safety bimay bhortir tottho ke songroho kore?,Who collects the information for Fire Safety Insurance enrolment?
+Q-048,quiz,,শস্য বিমার দাবির রসিদ কে বুঝিয়ে দেন?,shosso bimar dabir roshid ke bujhiye dey?,Who hands over the Shosso Bima claim receipt?
+Q-050,quiz,,বিমাদাবিতে মৃত্যুর খবর কে সংগ্রহ করেন?,bimadabite mrittur khobor ke songroho kore?,Who collects news of a death for an insurance claim?
+Q-052,quiz,,সম্ভাব্য সদস্যের তালিকা কে আপডেট করেন?,sombhabbo sodossher talika ke update kore?,Who updates the list of prospective members?
+Q-053,quiz,,ডিরেক্ট ডেবিটে কিস্তির পর সদস্যের পাসবই আপডেট কে নিশ্চিত করেন?,direct debit e kistir por sodossher passbook update ke nishchit kore?,"With Direct Debit, who makes sure the member's passbook is updated after an instalment?"
+Q-055,quiz,,MMC ট্রেনিং কাদের জন্য?,MMC training kader jonno?,Who is the MMC training for?
+Q-057,quiz,,দাবিতে কর্মীর বিরুদ্ধে মামলার কাগজপত্র রেজিস্টারে তুলতে কে সাহায্য করেন?,dabite kormir biruddhe mamlar kagojpotro registere tulte ke sahajjo kore?,"In Dabi, who helps enter the papers for a case against a staff member in the register?"
+Q-075,quiz,,প্রগতিতে কর্মীর বিরুদ্ধে মামলার কাগজপত্র রেজিস্টারে তুলতে কে সাহায্য করেন?,progotite kormir biruddhe mamlar kagojpotro registere tulte ke sahajjo kore?,"In Progoti, who helps enter the papers for a case against a staff member in the register?"
+Q-060,quiz,,বিভাগীয় অফিসে অতিথি আপ্যায়ন বিল কত টাকা পর্যন্ত করা যায়?,divisional office e otithi appayon bill koto taka porjonto kora jay?,How much can the guest refreshment bill be at a divisional office?
+Q-062,quiz,,সাধারণ সঞ্চয়ে মুনাফার হার কত?,sadharon sonchoye munafar har koto?,What is the profit rate on general savings?
+Q-064,quiz,,দাবিতে কর্মী পালিয়ে গেলে থানায় জিডি কে করেন?,dabite kormi paliye gele thanay GD ke kore?,"In Dabi, if a staff member absconds, who files the GD at the police station?"
+Q-065,quiz,,প্রগতি লোনে কত টাকা পর্যন্ত একক বিমা বাধ্যতামূলক?,progoti loane koto taka porjonto ekok bima badhyotamulok?,"For Progoti loans, up to what amount is single insurance compulsory?"
+Q-068,quiz,,বিমাদাবির কাগজ সময়মতো পোর্টালে আপলোড না হলে কারণ কে জানান?,bimadabir kagoj somoymoto portale upload na hole karon ke janay?,"If claim documents are not uploaded to the portal on time, who reports the reason?"
+Q-069,quiz,,প্রগতিতে বাড়তি কাগজ চাওয়ার অভিযোগ কে সমাধান করেন?,progotite barti kagoj chawar obhijog ke somadhan kore?,"In Progoti, who resolves a complaint about extra documents being asked for?"
+Q-070,quiz,,ফায়ার সেফটি বিমার প্রিমিয়াম ERP-তে কে পোস্টিং দেন?,fire safety bimar premium ERP te ke posting dey?,Who posts the Fire Safety Insurance premium in the ERP?
+Q-071,quiz,,ত্রৈমাসিক মিটিংয়ে আপ্যায়নে জনপ্রতি কত টাকা?,troimasik meetinge appayone jonoproti koto taka?,How much per person for refreshments at a quarterly meeting?
+Q-072,quiz,,বিমাদাবির ডকুমেন্ট কে সংগ্রহ করেন?,bimadabir document ke songroho kore?,Who collects the documents for an insurance claim?
+Q-074,quiz,,লোন অনুমোদনের আগে এএম কত শতাংশ ঋণী ও জামিনদার দেখেন?,loan onumodoner age AM koto percent rini ar jamindar dekhe?,"Before approving a loan, what percentage of borrowers and guarantors does the AM see?"
+X-01,extra,,প্রগতি সাধারণ লোন?,Progoti genarel loan?,Progoti general loan?
+X-02,extra,,প্রগতি লোনে নিয়মিত সঞ্চয় কত রাখতে হয়?,progoti loane niyomito sonchoy koto rakhte hoy?,How much regular savings is needed for a Progoti loan?

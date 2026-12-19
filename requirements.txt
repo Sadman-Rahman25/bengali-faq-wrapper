@@ -1,0 +1,14 @@
+# What app.py imports at runtime -- measured by running the page and two
+# questions with an import trace (journal 4s) -- and nothing else. No torch,
+# sentence-transformers or LaBSE: the live index is gemini-embedding-001,
+# embedded by Google's API. The evaluation and ingestion scripts need more;
+# they run in the full local environment, not in the deployed app.
+#
+# Python 3.11 -- chosen in Streamlit Cloud's Advanced settings at deploy
+# time (Community Cloud reads no runtime file). Tested: a fresh 3.11 venv
+# with exactly these lines.
+streamlit==1.64.0
+numpy==2.4.6
+google-genai==2.24.0
+groq==1.7.0
+PyYAML==6.0.3

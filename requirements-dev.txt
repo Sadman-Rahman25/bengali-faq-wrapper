@@ -1,0 +1,7 @@
+# For running the tests and the app on your own machine -- not the deployed
+# app. The deployed app installs requirements.txt only (Streamlit Cloud reads
+# keys from Secrets, not .env).
+-r requirements.txt
+pytest==9.2.0
+python-dotenv==1.2.4         # reads .env (generate.load_key, forbidden_store)
+markdown-it-py==4.0.0        # tests/test_answer_markup.py parses the page's markup

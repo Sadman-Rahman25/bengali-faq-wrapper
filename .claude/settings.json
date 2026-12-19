@@ -1,0 +1,22 @@
+{
+  "permissions": {
+    "deny": [
+      "Read(./.env)",
+      "Read(**/.env)",
+      "Read(./.env.*)",
+      "Bash(cat:*.env*)",
+      "Bash(type:*.env*)",
+      "Bash(Get-Content:*.env*)",
+      "Bash(printenv:*)",
+      "Bash(env)",
+      "Bash(cat *.env*)",
+      "Bash(type *.env*)",
+      "Bash(Get-Content *.env*)",
+      "PowerShell(Get-Content *.env*)",
+      "PowerShell(gc *.env*)",
+      "PowerShell(cat *.env*)",
+      "PowerShell(type *.env*)",
+      "PowerShell(Get-ChildItem env:*)"
+    ]
+  }
+}

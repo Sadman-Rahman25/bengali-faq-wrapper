@@ -1,0 +1,1452 @@
+/* assets/theme.css -- the locked design (2026-11-25, design/final-reference).
+
+   ROLES ONLY. Every colour here is a role variable; ui_theme.py binds the
+   roles per theme (Light/Dark) and per interface language. No hex, no
+   rgb(), no gradient (tests/test_theme_tokens.py). Shadows are roles too:
+   a faint magenta tint in light mode, black in dark.
+
+   SELECTORS ARE STREAMLIT 1.64's DOM: data-testid, role, aria-* and the
+   st-key-<key> class of a keyed container or widget. The emotion class
+   names are hashes and change between builds; none is used. After a
+   Streamlit upgrade, run design_screens.py before trusting this.
+
+   Radius: tiles 24px, FAQ items 20px, quiz options 18px, chips and pills
+   999px, photo frames 6px. Touch targets 44px. Content 1160px wide at
+   most, 24px gutters (16px below 640px); from 1280px wider, with 48px
+   gutters (the wide-screen block at the end). */
+
+/* ------------------------------------------------------------ the frame */
+:root { --w: 1160px; --g: 24px; --head-h: 72px; --si: 9px;
+  /* The seam inside boxes (nakshi katha hem): a dash-dot outline, drawn
+     as a mask so its colour is a role. The stroke is twice the visible
+     width and the outer half falls outside the box: 1.6px shows. The
+     corner radius is the box's minus the inset. */
+  --seam-15: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='15' fill='none' stroke='black' stroke-width='3.2' stroke-dasharray='10 6 2.5 6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --seam-13: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='13' fill='none' stroke='black' stroke-width='3.2' stroke-dasharray='10 6 2.5 6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --seam-11: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg'%3E%3Crect width='100%25' height='100%25' rx='11' fill='none' stroke='black' stroke-width='3.2' stroke-dasharray='10 6 2.5 6' stroke-linecap='round'/%3E%3C/svg%3E");
+  /* The stitched underline under section headings: 84px, dash-dot. */
+  --underline: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='84' height='6'%3E%3Cline x1='2' y1='3' x2='82' y2='3' stroke='black' stroke-width='2.4' stroke-dasharray='10 6 2.5 6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --rule: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='4'%3E%3Cline x1='2' y1='2' x2='100%25' y2='2' stroke='black' stroke-width='1.6' stroke-dasharray='10 6 2.5 6' stroke-linecap='round'/%3E%3C/svg%3E");
+  --i-search: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='M20 20l-3.5-3.5'/%3E%3C/svg%3E");
+  --i-chev: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");
+  --i-down: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 4v11M7 10l5 5 5-5M5 20h14'/%3E%3C/svg%3E");
+  --i-ask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z'/%3E%3C/svg%3E");
+  --i-faq: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z'/%3E%3Cpath d='M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z'/%3E%3C/svg%3E");
+  --i-quiz: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M22 11.1V12a10 10 0 1 1-5.9-9.1'/%3E%3Cpath d='M22 4L12 14l-3-3'/%3E%3C/svg%3E");
+}
+@media (max-width: 640px) { :root { --g: 16px; --head-h: 60px; --si: 6px; } }
+
+html, body, [data-testid="stApp"], [data-testid="stAppViewContainer"],
+[data-testid="stMain"] {
+    font-family: var(--font-text); color: var(--ink);
+    background: var(--bg); }
+header[data-testid="stHeader"] { display: none; }
+.block-container, [data-testid="stMainBlockContainer"] {
+    padding: 0 !important; max-width: 100% !important; }
+[data-testid="stMainBlockContainer"] > [data-testid="stVerticalBlock"] {
+    gap: 0; position: relative; }   /* the switches' frame (.st-key-prefs) */
+/* Streamlit trims a markdown paragraph's margin with -16px; these blocks
+   are sections, not paragraphs. */
+[data-testid="stMarkdownContainer"] { margin-bottom: 0 !important; }
+/* Headings in markdown get a hover anchor link; these are page headings,
+   not sections of a document. */
+[data-testid="stHeaderActionElements"] { display: none !important; }
+
+/* Streamlit names its own face on every widget, so ours is named on each
+   (never `*`: the expander arrow is a Material Symbols glyph). */
+[data-testid="stMarkdownContainer"], [data-testid="stWidgetLabel"],
+[data-testid="stTextInputField"], [data-testid="stTab"] p,
+[data-testid="stExpander"] summary, [data-testid="stButtonGroup"] button,
+[data-testid^="stBaseButton"], [data-testid="stSpinner"] {
+    font-family: var(--font-text) !important; }
+[data-testid="stMarkdownContainer"] p { font-size: inherit;
+    line-height: var(--leading); }
+/* Bangla is never tracked tight, and never set solid (Hind Siliguri). */
+[lang="bn"], .bn { letter-spacing: 0 !important; }
+
+/* ONE EDGE (2026-11-26): the header, the hero, the question card, every
+   section and the footer line up -- --w of content at most, never nearer
+   than --g to the window's edge. */
+:root { --edge: max(var(--g), calc(50% - var(--w) / 2)); }
+.bfa-wrap, .st-key-tiles, .st-key-checked, .st-key-answer_view,
+.st-key-faq_list, .st-key-quiz, .st-key-faq_more {
+    width: calc(100% - 2 * var(--g)) !important;
+    max-width: var(--w); margin-inline: auto; }
+
+/* THE SEAM: every box that carries one sets --seam-c and --seam-m. */
+.st-key-tile_clause, .st-key-tile_quiz, .st-key-tile_topic,
+.st-key-tile_talk, [class*="st-key-chk_F"], .st-key-faq_more,
+.st-key-qz_side, [class*="st-key-qz_fb_"] { position: relative; }
+.st-key-tile_clause::after, .st-key-tile_quiz::after,
+.st-key-tile_topic::after, .st-key-tile_talk::after,
+[class*="st-key-chk_F"]::after, .st-key-faq_more::after,
+.st-key-qz_side::after, [class*="st-key-qz_fb_"]::after,
+.st-key-faq_list [data-testid="stExpander"] > details::after,
+[class*="st-key-qz_tiles_"] button::after, .qz-tile::after {
+    content: ""; position: absolute; inset: var(--si); pointer-events: none;
+    background: var(--seam-c, var(--seam-grey));
+    -webkit-mask: var(--seam-m, var(--seam-15)) 0 0 / 100% 100% no-repeat;
+    mask: var(--seam-m, var(--seam-15)) 0 0 / 100% 100% no-repeat; }
+
+/* ------------------------------------------------------- the top: logo */
+/* THE LOGO, a thin divider and the name sit on the tab row's left end:
+   the block takes no height, and the tab row leaves room for it. The
+   logo keeps clear space of the circle in its symbol all round (BRAND.md
+   2.3); the divider and the name start beyond it. */
+.bfa-top { position: relative; height: 0; z-index: 6; }
+.bfa-brand { position: absolute; top: 0; height: var(--head-h);
+    left: var(--edge); background: var(--top-bg);
+    display: flex; align-items: center; gap: 14px; pointer-events: none; }
+.bfa-logo { display: block; width: 80px; height: auto;
+    aspect-ratio: 155.91 / 51.79; color: var(--top-logo); flex: none;
+    margin-right: 8px; }
+.bfa-divider { width: 1px; height: 22px; background: var(--top-ink);
+    opacity: .45; flex: none; }
+.bfa-appname { font-family: var(--font-head); font-weight: 700;
+    font-size: 18px; line-height: 1.2; color: var(--top-ink);
+    letter-spacing: var(--track-2); white-space: nowrap; }
+
+/* THE LOGO GOES HOME (app.py go_home, 2026-12-13): an invisible button
+   over the logo and the app's name opens the Ask page. Only as wide as the
+   brand's room, so the first tab stays clickable; a keyboard focus ring
+   shows where it is. */
+.st-key-go_home { position: absolute !important; z-index: 8; top: 0;
+    left: var(--edge); width: calc(var(--brand-w) - 24px);
+    height: var(--head-h); margin: 0 !important; }
+.st-key-go_home > *, .st-key-go_home [data-testid="stButton"],
+.st-key-go_home [data-testid="stTooltipHoverTarget"] {
+    width: 100% !important; height: 100% !important; }
+.st-key-go_home button { width: 100% !important; height: 100% !important; min-height: 0 !important;
+    padding: 0 !important; border: 0 !important; background: transparent !important;
+    color: transparent !important; cursor: pointer; }
+.st-key-go_home button p { opacity: 0; }
+.st-key-go_home button:focus-visible { outline: 2px solid var(--top-ink) !important;
+    outline-offset: -4px; border-radius: 10px; }
+
+/* ------------------------------------------------------- the top: nav */
+.st-key-tabs { gap: 0 !important; }
+.st-key-tabs > div > [role="tablist"], .st-key-tabs [role="tablist"] {
+    background: var(--top-bg); min-height: var(--head-h);
+    border-bottom: 0 !important;
+    padding-left: calc(var(--edge) + var(--brand-w));
+    padding-right: calc(var(--edge) + 220px);
+    gap: 4px; align-items: stretch; }
+.st-key-tabs [role="tablist"] .react-aria-SelectionIndicator {
+    display: none !important; }
+.st-key-tabs [data-testid="stTab"] {
+    min-height: var(--head-h); padding: 0 12px; border-radius: 0;
+    background: transparent; position: relative; }
+.st-key-tabs [data-testid="stTab"] p {
+    font-size: 15px; font-weight: 500; color: var(--tab-ink) !important;
+    opacity: .9; }
+.st-key-tabs [data-testid="stTab"][aria-selected="true"] p {
+    font-weight: 700; opacity: 1; color: var(--tab-on-ink) !important; }
+/* A 3px white underline under the open page, at the band's foot. */
+.st-key-tabs [data-testid="stTab"][aria-selected="true"]::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0;
+    height: 3px; background: var(--tab-line); }
+.st-key-tabs [data-testid="stTab"]:focus-visible {
+    outline: 2px solid var(--top-ink); outline-offset: -4px; }
+[data-testid="stTabPanel"] { padding: 0 !important; }
+[data-testid="stTabsScrollLeft"], [data-testid="stTabsScrollRight"] {
+    background: var(--top-bg) !important; color: var(--top-ink) !important;
+    border: 0 !important; box-shadow: none !important; min-width: 44px; }
+[data-testid="stTabsScrollLeft"] svg, [data-testid="stTabsScrollRight"] svg {
+    color: var(--top-ink) !important; }
+
+/* THE SWITCHES on the tab row's right end, out of the flow: they take no
+   room, so the tab row starts at the top (no :has() on their wrapper --
+   Firefox before 121 has none -- and no height to fight Streamlit's). */
+.st-key-prefs { position: absolute !important; z-index: 7; left: 0;
+    right: 0; top: calc((var(--head-h) - 38px) / 2);
+    margin: 0 !important; align-items: center !important;
+    gap: 10px !important; padding-right: var(--edge);
+    pointer-events: none; }
+.st-key-prefs > * { pointer-events: auto; }
+/* The theme's colour roles (app.render_prefs): a <style> applies wherever
+   it sits, so its container takes no room. */
+.st-key-theme_roles { display: none !important; }
+/* The theme button is a fragment (app.theme_switch): a block of its own
+   inside the row. It is only as wide as the button, and has no gap, so the
+   row looks as it did. */
+.st-key-prefs > [data-testid="stLayoutWrapper"] {
+    flex: 0 0 auto !important; width: auto !important; }
+.st-key-prefs > [data-testid="stLayoutWrapper"] > [data-testid="stVerticalBlock"] {
+    gap: 0 !important; width: auto !important; }
+/* THE LANGUAGE: one pill, no border -- glass on the band; the chosen
+   language a white segment in the band's colour. Bangla first. */
+.st-key-prefs [role="radiogroup"] { gap: 0 !important; padding: 3px;
+    background: var(--seg-bg); border-radius: 999px; }
+.st-key-prefs button[role="radio"] {
+    min-height: 32px !important; padding: 0 12px !important;
+    background: transparent !important; color: var(--seg-ink) !important;
+    border: 0 !important; border-radius: 999px !important;
+    margin: 0 !important; box-shadow: none !important; }
+.st-key-prefs button[role="radio"] * {
+    color: inherit !important; font-size: 14px; font-weight: 500; }
+.st-key-prefs button[role="radio"][aria-checked="true"] {
+    background: var(--seg-on-bg) !important; color: var(--seg-on-ink) !important; }
+.st-key-prefs button[role="radio"][aria-checked="true"] * { font-weight: 700; }
+.st-key-prefs button[role="radio"]:focus-visible {
+    outline: 2px solid var(--top-ink); outline-offset: 2px; }
+
+/* THE THEME: one round button, the same glass, a moon in light mode and a
+   sun in dark. Its only text is its name ("Switch to dark theme"), hidden
+   from sight but read out; the icon is a mask in the switch's colour, so
+   it is never read. [data-testid="stMain"] first: the secondary-button
+   rule must not win. */
+[data-testid="stMain"] [class*="st-key-theme_to_"] button,
+[data-testid="stMain"] [class*="st-key-theme_to_"] button:hover {
+    width: 38px; height: 38px; min-height: 38px !important; padding: 0 !important;
+    border: 0 !important; border-radius: 999px !important;
+    background: var(--seg-bg) !important; position: relative; }
+[data-testid="stMain"] [class*="st-key-theme_to_"] button::before {
+    content: ""; position: absolute; inset: 10px; background: var(--seg-ink);
+    -webkit-mask: var(--icon) center / contain no-repeat;
+    mask: var(--icon) center / contain no-repeat; }
+.st-key-theme_to_dark { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z'/%3E%3C/svg%3E"); }
+.st-key-theme_to_light { --icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/%3E%3C/svg%3E"); }
+[data-testid="stMain"] [class*="st-key-theme_to_"] button p {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap;
+    color: var(--seg-ink) !important; }   /* readable if ever shown */
+[data-testid="stMain"] [class*="st-key-theme_to_"] button:focus-visible {
+    outline: 2px solid var(--top-ink); outline-offset: 2px; }
+
+/* ------------------------------------------------------------ the hero */
+/* Each page's hero is the band continued: stars, the needle stitch
+   anchored to its foot, the heading and one line on the left, the art on
+   the right. Overflow hidden: the stitch never leaves the band. */
+.bfa-hero { position: relative; overflow: hidden; background: var(--band);
+    color: var(--on-band); }
+.bfa-hero-in { position: relative; z-index: 1;
+    max-width: calc(var(--w) + 2 * var(--g));
+    margin: 0 auto; padding: 40px var(--g) 150px; display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 40px;
+    align-items: center; }
+.bfa-hero.faq .bfa-hero-in { padding: 36px var(--g) 88px; }
+.bfa-hero.quiz .bfa-hero-in { padding: 24px var(--g) 48px; }
+.bfa-hero-text { position: relative; z-index: 1; display: flex;
+    flex-direction: column; gap: 18px; }
+.bfa-hero .bfa-h1, .bfa-hero h1 {
+    font-family: var(--font-head) !important;
+    font-weight: var(--h1-weight) !important;
+    font-size: var(--h1-home) !important; line-height: var(--head-leading) !important;
+    letter-spacing: var(--h1-track); color: var(--on-band) !important;
+    margin: 0 !important; padding: 0 0 6px !important;
+    overflow-wrap: normal; word-break: normal; text-wrap: pretty; }
+.bfa-hero.faq h1 { font-size: var(--h1-faq) !important; }
+.bfa-hero.quiz h1 { font-size: var(--h1-quiz) !important;
+    width: var(--h1-quiz-w); }
+.bfa-lede { font-size: 21px !important; line-height: 1.45 !important;
+    color: var(--on-band); margin: 0 !important; max-width: 30ch;
+    text-wrap: pretty; }
+.bfa-hero.faq .bfa-lede, .bfa-hero.quiz .bfa-lede { font-size: 20px !important;
+    max-width: 34ch; }
+.bfa-hero-art { justify-self: end; width: 100%; max-width: 470px;
+    position: relative; z-index: 1; }
+.bfa-hero.faq .bfa-hero-art { max-width: 400px; }
+.bfa-hero.quiz .bfa-hero-art { max-width: 360px; }
+.bfa-illus { display: block; width: 100%; height: auto;
+    aspect-ratio: 578.75 / 350.21; color: var(--band-illus); }
+
+/* Words rising in, the art sliding in and floating, the frame dropping
+   in: the first time a page opens only (ui_parts.sewn adds .sewn after). */
+.bfa-hero .w { display: inline-block;
+    animation: bfa-word .7s cubic-bezier(.2, .8, .2, 1) both; }
+.bfa-hero:not(.sewn) .bfa-lede { animation: bfa-rise .6s ease .55s both; }
+.bfa-hero:not(.sewn) .bfa-illus { animation: bfa-illo .9s cubic-bezier(.2, .7, .2, 1) .35s both,
+    bfa-float 6s ease-in-out 1.3s infinite; }
+.bfa-hero.sewn .bfa-illus { animation: bfa-float 6s ease-in-out infinite; }
+.bfa-hero.sewn .w { animation: none; }
+@keyframes bfa-word { from { opacity: 0; transform: translateY(40%) rotate(2deg); }
+                      to { opacity: 1; transform: none; } }
+@keyframes bfa-rise { from { opacity: 0; transform: translateY(18px); }
+                      to { opacity: 1; transform: none; } }
+@keyframes bfa-illo { from { opacity: 0; transform: translateX(24px); }
+                      to { opacity: 1; transform: none; } }
+@keyframes bfa-float { 0%, 100% { transform: translateY(0); }
+                       50% { transform: translateY(-6px); } }
+
+/* DRIFTING STARS: white dots, seeded positions (ui_deco.stars). */
+.bfa-stars { position: absolute; inset: 0; pointer-events: none; }
+.bfa-star { position: absolute; border-radius: 50%; background: var(--on-band);
+    animation: bfa-drift linear infinite alternate; }
+@keyframes bfa-drift { 0% { transform: translateY(0); opacity: .15; }
+                       50% { opacity: .55; }
+                       100% { transform: translateY(-46px); opacity: .15; } }
+
+/* THE NEEDLE STITCH: the official curve, sewn in once (ui_deco), anchored
+   to the band's foot -- per page, the reference's placement. It never
+   crosses text, the photo or the illustration (design_screens.py tests
+   the drawn path against each). */
+.bfa-sew { position: absolute; z-index: 0; pointer-events: none;
+    overflow: visible; color: var(--stitch); opacity: var(--stitch-op);
+    aspect-ratio: 900 / 310; height: auto; left: 50%; }
+.bfa-sew.home { width: 1320px; margin-left: -660px; bottom: -185px; }
+.bfa-sew.faq { width: 850px; margin-left: -210px; bottom: 55px; }
+.bfa-sew.quiz { width: 830px; margin-left: -190px; bottom: 6px; }
+.bfa-sew-mask { stroke-dasharray: 1; stroke-dashoffset: 1;
+    animation: bfa-sew 2.6s cubic-bezier(.45, 0, .3, 1) .7s forwards; }
+@keyframes bfa-sew { to { stroke-dashoffset: 0; } }
+
+/* ---------------------------------------------------- the framed photo */
+/* A BRAC photo in a white frame, its credit on the bottom strip, tilted;
+   its real colours (no overlay). */
+.bfa-frame { margin: 0 !important; background: var(--frame);
+    padding: 12px 12px 0; border-radius: 6px; box-shadow: var(--shadow-photo);
+    transform: rotate(var(--tilt, 0deg)); }
+.bfa-hero:not(.sewn) .bfa-frame { animation: bfa-frame .9s cubic-bezier(.2, .8, .2, 1) .3s both; }
+@keyframes bfa-frame { from { opacity: 0; transform: translateY(24px) rotate(var(--tilt, 0deg)); }
+                       to { opacity: 1; transform: rotate(var(--tilt, 0deg)); } }
+.bfa-frame.tilt-l { --tilt: -3deg; }
+.bfa-frame.tilt-r { --tilt: 3deg; }
+.bfa-frame img { display: block; width: 100% !important; height: auto !important;
+    max-width: 100% !important; aspect-ratio: 3 / 2; object-fit: cover !important;
+    border-radius: 2px; filter: var(--photo-filter); }
+.bfa-frame figcaption { padding: 9px 2px 11px; font-size: 13px;
+    color: var(--frame-ink); text-align: right; line-height: 1.2; }
+.bfa-frame.small { padding: 10px 10px 0; margin: 4px 6px 0 !important; }
+.bfa-frame.small figcaption { font-size: 12px; padding: 7px 2px 9px; }
+
+/* --------------------------------------------------- the question card */
+.st-key-qcard { position: relative; z-index: 3;
+    width: min(var(--w), calc(100% - 2 * var(--g))) !important;
+    margin: -112px auto 0 !important; background: var(--card);
+    border-radius: 22px; box-shadow: var(--shadow);
+    padding: 24px; gap: 16px !important;
+    animation: bfa-card .7s cubic-bezier(.2, .8, .2, 1) .9s both; }
+@keyframes bfa-card { from { opacity: 0; transform: translateY(40px) scale(.98); }
+                      to { opacity: 1; transform: none; } }
+.bfa-qhead { display: flex; align-items: center; justify-content: space-between;
+    gap: 12px; flex-wrap: wrap; }
+.bfa-qlabel { font-size: 15px !important; color: var(--muted); margin: 0 !important; }
+.bfa-qlabel b { color: var(--ink); }
+.bfa-extag { font-size: 13px; font-weight: 700; color: var(--accent);
+    background: var(--tint); padding: 4px 10px; border-radius: 999px; }
+.st-key-qcard .st-key-ask [data-testid="stForm"] { padding: 0; border: 0; }
+.st-key-ask [data-testid="stForm"] > [data-testid="stVerticalBlock"] {
+    flex-direction: row; align-items: flex-end; gap: 10px; }
+.st-key-ask .st-key-q { flex: 1 1 auto; }
+.st-key-ask [data-testid="stWidgetLabel"] p {
+    font-size: 16px !important; font-weight: 600; color: var(--ink) !important; }
+.st-key-qcard [data-testid="stTextInputRootElement"] { min-height: 60px;
+    background: var(--field) !important; border-color: var(--field) !important; }
+.st-key-qcard [data-testid="stTextInputField"] { font-size: 19px !important; }
+.st-key-ask .st-key-ask_submit { flex: none; width: auto !important; }
+.st-key-ask [data-testid="stBaseButton-primaryFormSubmit"] { white-space: nowrap;
+    min-width: 112px; }
+.st-key-qcard [data-testid="stBaseButton-primaryFormSubmit"] {
+    min-height: 60px; padding: 0 28px 0 54px !important; position: relative; }
+.st-key-qcard [data-testid="stBaseButton-primaryFormSubmit"]::before {
+    content: ""; position: absolute; left: 26px; top: calc(50% - 10px);
+    width: 20px; height: 20px; background: var(--btn-ink);
+    -webkit-mask: var(--i-search) center / contain no-repeat;
+    mask: var(--i-search) center / contain no-repeat; }
+.st-key-qcard [data-testid="stBaseButton-primaryFormSubmit"] p {
+    font-size: 17px !important; }
+
+/* The typed example's script: an iframe of no size, out of the flow. */
+.st-key-typer { position: absolute !important; width: 0 !important;
+    height: 0 !important; overflow: hidden; }
+
+/* --------------------------------------------------- headings, notes */
+.bfa-h2, [data-testid="stMarkdownContainer"] h2.bfa-h2 {
+    font-family: var(--font-head) !important; font-weight: var(--hw) !important;
+    font-size: 48px !important; line-height: var(--h2-leading) !important;
+    letter-spacing: var(--track) !important;
+    color: var(--ink) !important; margin: 0 !important; padding: 0 !important; }
+.bfa-h2.sm, [data-testid="stMarkdownContainer"] h2.bfa-h2.sm { font-size: 34px !important; }
+.bfa-h2.faq, [data-testid="stMarkdownContainer"] h2.bfa-h2.faq {
+    font-size: 26px !important; margin-top: 18px !important; }
+/* A topic's subheading inside the FAQ list, under the pill's heading
+   (All, Dabi, Progoti): smaller and quieter, so the pill's name leads. */
+.bfa-faq-topic, [data-testid="stMarkdownContainer"] h3.bfa-faq-topic {
+    font-family: var(--font-head) !important; font-weight: var(--hw) !important;
+    font-size: 18px !important; line-height: 1.3 !important;
+    color: var(--muted) !important; letter-spacing: var(--track-2) !important;
+    margin: 22px 0 6px !important; padding: 0 !important; }
+/* The stitched underline, 84px, under section headings. */
+.bfa-sec::after { content: ""; display: block; width: 84px; height: 6px;
+    margin-top: 10px; background: var(--accent);
+    -webkit-mask: var(--underline) 0 0 / 84px 6px no-repeat;
+    mask: var(--underline) 0 0 / 84px 6px no-repeat; }
+.bfa-h3, [data-testid="stMarkdownContainer"] h3.bfa-h3 {
+    font-family: var(--font-head) !important; font-weight: var(--hw) !important;
+    font-size: 30px !important; line-height: var(--h2-leading) !important;
+    letter-spacing: var(--track-2) !important; color: inherit !important;
+    margin: 0 !important; padding: 0 !important; }
+.bfa-h3.sm, [data-testid="stMarkdownContainer"] h3.bfa-h3.sm { font-size: 22px !important; }
+.bfa-h4, [data-testid="stMarkdownContainer"] :is(h2, h3).bfa-h4 {
+    font-family: var(--font-text) !important; font-weight: 700 !important;
+    font-size: 16px !important; line-height: 1.3 !important;
+    color: var(--ink) !important; margin: 0 !important; padding: 0 !important; }
+.bfa-sub { font-size: var(--chrome) !important; color: var(--muted);
+    margin: 6px 0 0 !important; }
+.bfa-kicker { font-size: var(--small) !important; font-weight: 700;
+    color: var(--muted); margin: 0 0 8px !important; }
+.bfa-note { font-size: var(--chrome) !important; color: var(--muted);
+    margin: 8px 0 0 !important; }
+.bfa-fid { font-family: var(--font-head); font-weight: 800; font-size: 13px;
+    color: var(--accent); }
+.bfa-prog { display: inline-flex; align-items: center; gap: 6px;
+    font-size: 13px; font-weight: 600; color: var(--muted); }
+.sq { display: inline-block; width: 9px; height: 9px; border-radius: 3px;
+    flex: none; vertical-align: 0; margin-right: 6px; }
+.bfa-prog .sq { margin-right: 0; }
+.sq.dabi { background: var(--dabi); }
+.sq.progoti { background: var(--progoti); }
+.bfa-faq-q { margin: 0 !important; color: var(--ink); }
+.bfa-faq-q.en { font-weight: 600; font-size: 17px !important; }
+.bfa-faq-q.bn { font-size: 17px !important; line-height: 1.6 !important; }
+
+/* Tertiary buttons are links. */
+[data-testid="stMain"] [data-testid="stBaseButton-tertiary"] {
+    min-height: 44px; padding: 0 !important; background: transparent !important;
+    color: var(--accent) !important; border: 0 !important; }
+[data-testid="stMain"] [data-testid="stBaseButton-tertiary"] p {
+    color: var(--accent) !important; font-weight: 700 !important;
+    font-size: 15px !important; text-decoration: underline;
+    text-underline-offset: 3px; }
+[data-testid="stMain"] [data-testid="stBaseButton-tertiary"]:hover p {
+    text-decoration-thickness: 2px; }
+
+/* -------------------------------------------- what you can do here */
+.st-key-tiles { margin-top: 96px !important; gap: 28px !important; }
+.st-key-tiles > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"],
+.st-key-tiles [data-testid="stHorizontalBlock"] { gap: 16px !important;
+    align-items: stretch; }
+.st-key-tiles [data-testid="stHorizontalBlock"] + [data-testid="stHorizontalBlock"] { margin-top: -12px; }
+/* Each tile's wrappers by their place, not :has(): a column holds a
+   block holding the tile's wrapper. */
+.st-key-tiles [data-testid="stColumn"] { position: relative; }
+.st-key-tiles [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-tiles [data-testid="stColumn"] > [data-testid="stVerticalBlock"] > [data-testid="stLayoutWrapper"] {
+    height: 100%; }
+.st-key-tile_clause, .st-key-tile_quiz, .st-key-tile_topic, .st-key-tile_talk {
+    border-radius: 24px; padding: 28px; min-height: 320px; height: 100%;
+    box-shadow: var(--shadow-tile); gap: 12px !important;
+    transition: transform .25s ease, box-shadow .25s ease; }
+.st-key-tile_clause:hover, .st-key-tile_quiz:hover, .st-key-tile_talk:hover {
+    transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+.st-key-tile_clause { background: var(--surface-2); justify-content: center; }
+/* the chips' row is the tile's one wrapper */
+.st-key-tile_topic > [data-testid="stLayoutWrapper"] { margin-top: auto; }
+.st-key-tile_quiz { background: var(--tint); --seam-c: var(--seam-pink);
+    padding: 24px 24px 18px; }
+.st-key-tile_topic { background: var(--inverse); color: var(--inverse-ink);
+    --seam-c: var(--seam-dark); box-shadow: var(--shadow-dark); min-height: 300px; }
+.st-key-tile_talk { background: var(--tint); --seam-c: var(--seam-pink); }
+.bfa-tile-body { font-size: 17px !important; line-height: 1.55 !important;
+    color: var(--muted); margin: 0 !important; }
+.bfa-tile-body.sm { font-size: 14px !important; line-height: 1.5 !important; }
+.st-key-tile_topic .bfa-tile-body { color: var(--inverse-muted); font-size: 16px !important; }
+.st-key-tile_topic .bfa-h3, .st-key-tile_talk .bfa-h3 { font-size: 26px !important; }
+/* THE QUIZ TILE: the text at the foot; under the tilted photo at least
+   24px clear -- the frame's low corner drops about 2.6% of its width
+   below its box, and the tile's gap is 12px (design_screens measures it). */
+.st-key-tile_quiz .bfa-frame { margin-bottom: calc(3% + 20px) !important; }
+.st-key-tile_quiz > [data-testid="stLayoutWrapper"] { margin-top: auto; }
+.st-key-tile_quiz_text { gap: 4px !important; }
+/* THE PHOTO KEEPS 3:2 at every width (2026-11-27): the tile grows to fit
+   it and its text, and the row takes the taller of its two tiles -- a
+   tile's height never squashes the photo (design_screens measures it). */
+.st-key-tile_quiz .bfa-frame img { aspect-ratio: 3 / 2 !important;
+    height: auto !important; object-fit: cover !important;
+    object-position: center 40%; }
+
+/* THE CLAUSE TILE (2026-11-27, rebuilt for older browsers): its box at
+   every width (32px padding, the seam 9px in), as tall as its row;
+   the text above, then one grid row -- the Answer card, an 80px column
+   holding the connector, the manual's page -- top-aligned, 1040px at most.
+   THE CONNECTOR is one inline SVG in that column, its dots part of it, at
+   FIXED offsets: it starts 40px down, on the card's right edge beside the
+   "Answer" label (whose middle is held at 40px), and ends 72px down, on
+   the page's left edge level with the heading's first line (the page's
+   header is a fixed height). Plain CSS only: no anchor positioning, no
+   container query, no :has() (tests/test_css_support.py). Where the tile
+   is too narrow for two cards (below) they stack and the connector goes. */
+.st-key-tile_clause { padding: 32px !important; --si: 9px; }
+.st-key-tile_clause [data-testid="stMarkdownContainer"] > div:first-child,
+.st-key-tile_clause .stMarkdown > div { width: 100%; }
+.bfa-clause { max-width: 1040px; display: flex; flex-direction: column;
+    gap: 28px; }
+.bfa-clause-row { display: grid; align-items: start;
+    grid-template-columns: minmax(0, 1fr) 80px minmax(0, 1fr); }
+.bfa-tile-text { display: flex; flex-direction: column; gap: 10px; }
+/* 1px border + 29px + half the 20px label line: the label's middle 40px down */
+.bfa-ans-card { position: relative; z-index: 1;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 14px; padding: 29px 16px 16px;
+    box-shadow: var(--shadow-item); display: flex; flex-direction: column; gap: 8px; }
+.bfa-conn { position: relative; z-index: 2; height: 80px;
+    pointer-events: none; }
+.bfa-conn svg { display: block; width: 80px; height: 80px; overflow: visible; }
+.bfa-conn path { fill: none; stroke: var(--accent); stroke-width: 2;
+    stroke-dasharray: 8 5 2 5; stroke-linecap: round; }
+.bfa-conn circle { fill: var(--accent); }
+/* Too narrow for two cards side by side (each under about 280px): they
+   stack and the connector goes -- phones, and the tile beside the quiz
+   between 901px and 1115px. Viewport queries: no container query. */
+@media (max-width: 751px), (min-width: 901px) and (max-width: 1115px) {
+  .bfa-clause-row { grid-template-columns: minmax(0, 1fr); row-gap: 24px; }
+  .bfa-conn { display: none; }
+}
+.bfa-ans-card .k { font-size: 12px; font-weight: 700; color: var(--accent);
+    line-height: 20px; }
+.bfa-ans-card .v { font-size: 15px; line-height: 1.45; color: var(--ink); }
+.bfa-ans-card .v.bn { line-height: 1.6; }
+.bfa-from { align-self: flex-start; display: inline-flex; align-items: center;
+    font-size: 12px; font-weight: 700; color: var(--accent);
+    background: var(--tint); padding: 4px 10px; border-radius: 999px; }
+.bfa-from .sq { width: 7px; height: 7px; border-radius: 2px; }
+/* THE MANUAL'S PAGE on two fanned sheets: a box around the page alone,
+   the sheets inside it at inset 0 -- the page's own size, never more --
+   behind it, turned +4deg and -3deg. */
+.bfa-sheets { position: relative; z-index: 1; }
+.bfa-sheets .sheet { position: absolute; inset: 0; z-index: 0;
+    background: var(--card); border: 1px solid var(--line);
+    border-radius: 8px; box-shadow: var(--shadow-tile); }
+.bfa-sheets .sheet.a { transform: translate(10px, 6px) rotate(4deg); }
+.bfa-sheets .sheet.b { transform: translate(-6px, 4px) rotate(-3deg); }
+/* fixed metrics above the heading: 1px + 20px + the 28px header + 10px,
+   then a 26px line -- the heading's first line centred 72px down */
+.bfa-pagecard { position: relative; z-index: 1; background: var(--card);
+    border: 1px solid var(--line); border-radius: 8px;
+    padding: 20px 22px; box-shadow: var(--shadow-tile); display: flex;
+    flex-direction: column; gap: 10px; }
+.bfa-pagecard .top { display: flex; justify-content: space-between; gap: 8px;
+    box-sizing: border-box; height: 28px; line-height: 17px;
+    font-size: 12px; color: var(--muted); padding-bottom: 10px;
+    border-bottom: 1px solid var(--line); white-space: nowrap; }
+.bfa-pagecard .top > span:first-child { min-width: 0; overflow: hidden;
+    text-overflow: ellipsis; }
+.bfa-pagecard .top .sq { width: 8px; height: 8px; border-radius: 2px; }
+.bfa-pagecard .hd { margin: 0 !important; font-size: 17px !important;
+    line-height: 26px !important; font-weight: 700; }
+.bfa-pagecard .ex { margin: 0 !important; font-size: 14px !important;
+    line-height: 1.8 !important; color: var(--muted); }
+.hl { background: var(--hl); color: var(--hl-ink); padding: 2px 0;
+    box-decoration-break: clone; -webkit-box-decoration-break: clone; }
+
+/* Kantha rows: wavy running stitch, one magenta, the rest faint. */
+.bfa-kantha { display: block; width: 100%; height: 112px; margin: 8px 0; }
+.bfa-kantha.thin { height: 36px; margin: 0; }
+.bfa-kantha polyline { fill: none; stroke: currentColor; stroke-width: 2;
+    stroke-dasharray: 10 6 2.5 6; stroke-linecap: round; }
+.bfa-kantha .mag { stroke: var(--brand); opacity: .9; }
+.bfa-kantha .faint { opacity: .22; }
+.bfa-kantha .fainter { opacity: .14; }
+
+/* The topic chips on the dark tile: Bangla, round, 44px. */
+.st-key-topic_chips { margin-top: auto; gap: 10px !important; flex-wrap: wrap; }
+[data-testid="stMain"] [class*="st-key-topic_"] [data-testid="stBaseButton-secondary"] {
+    min-height: 44px; padding: 0 18px !important; border-radius: 999px !important;
+    background: var(--chip-dark) !important; border: 0 !important;
+    box-shadow: var(--shadow-item); transition: transform .2s, background .2s; }
+[data-testid="stMain"] [class*="st-key-topic_"] [data-testid="stBaseButton-secondary"] p {
+    color: var(--inverse-ink) !important; font-size: 17px !important;
+    font-weight: 700 !important; letter-spacing: 0; }
+[data-testid="stMain"] .st-key-topic_dabi [data-testid="stBaseButton-secondary"] {
+    background: var(--chip-dabi) !important; }
+[data-testid="stMain"] .st-key-topic_progoti [data-testid="stBaseButton-secondary"] {
+    background: var(--chip-progoti) !important; }
+[data-testid="stMain"] [class*="st-key-topic_"] [data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stMain"] [class*="st-key-topic_"] [data-testid="stBaseButton-secondary"]:focus-visible {
+    background: var(--btn) !important; transform: translateY(-2px); }
+
+/* Ask the way you talk: three bubbles. */
+.bfa-bubble { margin: 0 0 12px !important; display: flex; flex-direction: column;
+    gap: 2px; max-width: 85%; padding: 10px 14px; border-radius: 16px 16px 16px 4px;
+    background: var(--card); color: var(--ink); box-shadow: var(--shadow-item);
+    font-size: 16px !important; line-height: 1.45 !important; width: fit-content; }
+.bfa-bubble.out { margin-left: auto !important; border-radius: 16px 16px 4px 16px;
+    background: var(--btn); color: var(--btn-ink); }
+.bfa-bubble .lab { font-family: var(--font-text); font-size: 12px; font-weight: 700;
+    color: var(--accent); }
+.bfa-bubble.out .lab { color: var(--btn-ink); }
+.st-key-tile_talk .bfa-h3 { margin-bottom: 10px !important; }
+
+/* ------------------------------------------------- already checked */
+.st-key-checked { margin-top: 64px !important; gap: 18px !important; }
+.st-key-checked_head { justify-content: space-between !important;
+    align-items: flex-end !important; flex-wrap: wrap; gap: 8px 24px !important; }
+.st-key-checked [data-testid="stHorizontalBlock"] { gap: 16px !important;
+    align-items: stretch; }
+.st-key-checked [data-testid="stColumn"] > [data-testid="stVerticalBlock"],
+.st-key-checked [data-testid="stColumn"] [data-testid="stLayoutWrapper"] { height: 100%; }
+[class*="st-key-chk_F"] { border-radius: 24px; padding: 22px; min-height: 176px;
+    height: 100%; box-shadow: var(--shadow-tile); background: var(--surface-2);
+    transition: transform .25s ease, box-shadow .25s ease; }
+[class*="st-key-chk_F"]:hover { transform: translateY(-4px); box-shadow: var(--shadow-hover); }
+[class*="st-key-chk_F"][class*="_pink"] { background: var(--tint); --seam-c: var(--seam-pink); }
+[class*="st-key-chk_F"][class*="_dark"] { background: var(--inverse); color: var(--inverse-ink);
+    --seam-c: var(--seam-dark); box-shadow: var(--shadow-dark); }
+.bfa-chk { display: flex; flex-direction: column; gap: 14px; min-height: 132px; }
+.bfa-chk-top { display: flex; gap: 12px; align-items: center; flex-wrap: wrap;
+    font-size: 13px; font-weight: 600; color: var(--muted); }
+[class*="_dark"] .bfa-chk-top { color: var(--inverse-muted); }
+[class*="_dark"] .bfa-chk-top .bfa-fid { color: var(--inverse-ink); }
+.bfa-chk-q { font-family: var(--font-head); font-size: 23px; font-weight: 700;
+    line-height: 1.15; letter-spacing: var(--track-2); }
+.bfa-chk-q.bn { font-size: 20px; line-height: 1.45; }
+.bfa-card-foot { margin-top: auto; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.bfa-card-foot.pdf { display: inline-flex; align-items: center; gap: 8px;
+    font-size: 14px; font-weight: 600; color: var(--inverse-ink); }
+.bfa-card-foot.pdf::before { content: ""; width: 18px; height: 18px;
+    background: currentColor; -webkit-mask: var(--i-down) center / contain no-repeat;
+    mask: var(--i-down) center / contain no-repeat; }
+/* The whole card is the link: the button covers it, its words read out. */
+[class*="st-key-chk_open_"] { position: absolute !important; inset: 0; z-index: 2;
+    width: 100% !important; }
+[class*="st-key-chk_open_"] button { width: 100%; height: 100%; border-radius: 24px !important; }
+[data-testid="stMain"] [class*="st-key-chk_open_"] [data-testid="stBaseButton-tertiary"] p {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    clip-path: inset(50%); white-space: nowrap; color: var(--ink) !important; }
+[data-testid="stMain"] [class*="_dark"] [class*="st-key-chk_open_"] [data-testid="stBaseButton-tertiary"] p {
+    color: var(--inverse-ink) !important; }
+[class*="st-key-chk_open_"] button:focus-visible { outline: 2px solid var(--brand);
+    outline-offset: 3px; }
+
+/* ------------------------------------------------------- the answer */
+.st-key-answer_view { margin-top: 36px !important; }
+.st-key-answer_view > [data-testid="stHorizontalBlock"] { gap: 40px; }
+.bfa-asked { display: flex; flex-direction: column; align-items: flex-start;
+    gap: 12px; }
+/* "You asked: ..." and, beside it, "Edit question" (a small link) */
+.st-key-asked_row { align-items: flex-start !important;
+    flex-wrap: nowrap !important; }
+.st-key-asked_row > :first-child { flex: 1 1 auto !important; min-width: 0; }
+.st-key-asked_row > :last-child { flex: none !important; width: auto !important; }
+[data-testid="stMain"] .st-key-edit_q [data-testid="stBaseButton-tertiary"] {
+    min-height: 32px; }
+[data-testid="stMain"] .st-key-edit_q [data-testid="stBaseButton-tertiary"] p {
+    font-size: var(--small) !important; white-space: nowrap; }
+.bfa-asked-q { font-size: 17px !important; color: var(--muted); margin: 0 !important; }
+.bfa-asked-q .k { font-weight: 600; }
+.bfa-asked-q .bfa-quote { color: var(--ink); font-weight: 600; }
+.bfa-status-pill { display: inline-flex; align-items: center;
+    border-radius: 999px; padding: 6px 14px; font-size: var(--small);
+    font-weight: 700; line-height: 1.3; }
+.bfa-status-pill.checked { background: var(--tint); color: var(--accent); }
+.bfa-status-pill.manual { background: var(--surface-2); color: var(--ink);
+    border: 1px solid var(--line); }
+.bfa-status-pill.products { background: var(--pill); color: var(--pill-ink); }
+/* A PRODUCT'S STATUS: the amber pill beside an FAQ question (Streamlit's
+   badge, restyled) and on a Home card, and the full note in a box above an
+   Ask answer. The pill's look is .bfa-status-pill's. */
+.bfa-status-tag, [data-testid="stExpander"] summary .stMarkdownBadge {
+    display: inline-flex; align-items: center; border-radius: 999px;
+    padding: 2px 10px; font-size: var(--small) !important; font-weight: 700;
+    line-height: 1.4; background: var(--pill) !important;
+    color: var(--pill-ink) !important; vertical-align: 2px;
+    margin-left: 6px; white-space: nowrap; }
+.bfa-chk-top .bfa-status-tag { margin-left: 0; white-space: normal; }
+.bfa-status-box { background: var(--pill); color: var(--pill-ink);
+    border-radius: 14px; padding: 12px 16px; margin: 0 0 16px;
+    font-size: var(--chrome); line-height: var(--leading); font-weight: 600; }
+.bfa-answer-card { margin-top: 18px; }
+.bfa-answer, .bfa-faq-en { color: var(--ink); }
+.bfa-answer-card .bfa-answer, .bfa-answer-card .bfa-faq-en {
+    font-size: 24px; line-height: 1.6; }
+.bfa-answer p, .bfa-faq-en p { margin: 0 0 12px !important;
+    font-size: inherit !important; line-height: inherit !important; }
+.bfa-steps { list-style: none; counter-reset: step; padding: 0 !important;
+    margin: 8px 0 14px !important; }
+.bfa-steps li { counter-increment: step; position: relative;
+    padding-left: 54px; margin: 0 0 14px !important; min-height: 38px;
+    font-size: inherit !important; line-height: inherit; }
+.bfa-steps li::before { content: counter(step); position: absolute; left: 0;
+    top: .1em; width: 38px; height: 38px; border-radius: 50%;
+    background: var(--tint); color: var(--accent);
+    font: 700 18px/38px var(--font-head); text-align: center; }
+.bfa-steps.bn li::before { content: counter(step, bengali); }
+/* FACTS: label/value rows (ui_parts.answer_html), never numbered circles:
+   a hairline between rows; label above value on a phone. */
+.bfa-facts { list-style: none; padding: 0 !important; margin: 6px 0 14px !important;
+    border-top: 1px solid var(--line); }
+.bfa-facts li { position: relative; padding: 10px 0 10px 22px; margin: 0 !important;
+    font-size: inherit !important; line-height: inherit;
+    border-bottom: 1px solid var(--line); }
+.bfa-facts li::before { content: ""; position: absolute; left: 4px; top: calc(10px + .68em);
+    width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.bfa-facts li.kv { display: grid; grid-template-columns: minmax(120px, 180px) minmax(0, 1fr);
+    column-gap: 16px; padding-left: 0; }
+.bfa-facts li.kv::before { content: none; }
+.bfa-facts .k { font-weight: 400; font-size: .88em; color: var(--muted); }
+.bfa-facts .v { font-weight: 600; font-variant-numeric: tabular-nums; }
+/* TIERS (ui_parts.answer_html, 2026-11-29): a small two-column table,
+   hairlines as the facts rows have; the digits line up. */
+[data-testid="stMarkdownContainer"] table.bfa-table {
+    border-collapse: collapse; border: 0; width: 100%; margin: 6px 0 14px;
+    font-size: inherit; line-height: var(--leading); color: var(--ink);
+    font-variant-numeric: tabular-nums; }
+.bfa-table th, .bfa-table td { text-align: left !important;
+    vertical-align: top; padding: 9px 20px 9px 0 !important; border: 0 !important;
+    border-bottom: 1px solid var(--line) !important; background: none !important;
+    font-size: inherit; }
+.bfa-table th { font-weight: 400; font-size: .82em; color: var(--muted);
+    border-bottom-color: var(--ink) !important; }
+.bfa-table td:last-child, .bfa-table th:last-child { padding-right: 0 !important; }
+.bfa-table td:last-child { font-weight: 600; }
+.bfa-chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+.bfa-chip { display: inline-block; background: var(--tint); color: var(--accent);
+    font-size: var(--small); font-weight: 600; line-height: 1.5;
+    border-radius: 999px; padding: 3px 12px; }
+
+/* Disclosure rows (app.py), in TWO weights: why THIS answer is not what
+   the model said (.bfa-flag) is a tinted card; standing conditions
+   (.bfa-flag.note) are quiet grey text. No edge stripes (BRAND.md 6). */
+.bfa-flag { background: var(--tint); border-radius: 14px;
+    padding: 12px 16px; margin-top: 16px;
+    font-size: var(--chrome); line-height: var(--leading); color: var(--ink); }
+.bfa-flag.note { background: transparent; border-radius: 0;
+    font-size: var(--small); color: var(--muted); padding: 0; margin-top: 12px; }
+.bfa-flag .k { font-weight: 700; color: var(--ink); }
+.bfa-flag code, .bfa-meta code { font-size: var(--small); color: var(--muted);
+    background: transparent; }
+.bfa-quote { font-weight: 600; }
+.bfa-meta { margin-top: 12px; font-size: var(--small); color: var(--muted); }
+.bfa-status { margin-top: 6px; }
+.bfa-name { font-size: 16px; color: var(--ink); margin-right: 8px; }
+.bfa-badge { display: inline-block; font-size: var(--small); font-weight: 600;
+    line-height: 1.5; border-radius: 999px; padding: 1px 10px; }
+.bfa-badge.ok { background: var(--ok); color: var(--ok-ink); }
+.bfa-badge.risk { background: var(--risk); color: var(--risk-ink); }
+.bfa-badge.upd { background: var(--tint); color: var(--accent); }
+.bfa-badge.neutral { background: var(--surface-2); color: var(--muted); }
+.bfa-budget .inner { background: var(--surface); border-radius: 14px;
+    padding: 10px 14px; margin-top: 16px; font-size: var(--chrome);
+    color: var(--ink); }
+.bfa-answer-en { font-size: 17px; line-height: var(--leading); color: var(--ink); }
+
+/* Yes / Report a problem */
+.st-key-feedback { margin-top: 22px; gap: 10px !important; }
+.bfa-fb-q, .bfa-fb-done { font-size: var(--chrome) !important;
+    color: var(--muted); margin: 0 8px 0 0 !important; }
+
+/* The follow-up box */
+.st-key-answer_view .st-key-ask { margin-top: 28px; background: var(--surface);
+    border-radius: 20px; padding: 18px 20px; }
+.st-key-answer_view .st-key-ask [data-testid="stTextInputRootElement"] {
+    background: var(--card) !important; }
+
+/* -------------------------------------------------- the manual panel */
+.st-key-manual { background: var(--surface); border-radius: 22px;
+    padding: 24px; gap: 12px !important; }
+.bfa-panel-head, [data-testid="stMarkdownContainer"] h2.bfa-panel-head {
+    font-family: var(--font-head) !important; font-weight: 700 !important;
+    font-size: 22px !important; line-height: 1.2 !important;
+    color: var(--ink) !important; margin: 0 !important; padding: 0 !important; }
+.st-key-tabs .st-key-manual [role="tablist"] {
+    background: transparent; min-height: 0; padding: 0 !important;
+    border-bottom: 0 !important; gap: 6px; flex-wrap: wrap; position: static;
+    box-shadow: none; }
+.st-key-tabs .st-key-manual [data-testid="stTab"] {
+    background: var(--card); border: 1px solid var(--line); min-height: 44px;
+    padding: 0 16px; border-radius: 999px; flex: none; flex-direction: row; }
+.st-key-tabs .st-key-manual [data-testid="stTab"]::before { content: none; }
+.st-key-tabs .st-key-manual [data-testid="stTab"] p {
+    color: var(--ink) !important; font-size: 15px; opacity: 1; }
+.st-key-tabs .st-key-manual [data-testid="stTab"][aria-selected="true"] {
+    background: var(--nav); border-color: var(--accent); }
+.st-key-tabs .st-key-manual [data-testid="stTab"][aria-selected="true"] p {
+    color: var(--nav-ink) !important; }
+.st-key-tabs .st-key-manual [data-testid="stTab"][aria-selected="true"]::after {
+    display: none; }
+.st-key-manual [data-testid="stTabPanel"] { padding-top: 12px !important; }
+/* a column, so the short excerpt -- after the whole clause's details in
+   the markup, for the ~ rule below -- still reads above it */
+.bfa-page { background: var(--card); border: 1px solid var(--line);
+    border-radius: 18px; padding: 22px 24px;
+    display: flex; flex-direction: column; }
+.bfa-page > .bfa-excerpt { order: 1; }
+.bfa-page > .bfa-whole { order: 2; }
+.bfa-page-top { display: flex; flex-wrap: wrap; justify-content: space-between;
+    gap: 4px 12px; padding-bottom: 12px; margin-bottom: 14px;
+    border-bottom: 1px solid var(--line); }
+.bfa-manual { font-size: var(--small); font-weight: 600; color: var(--muted); }
+.bfa-clause-no { font-family: var(--font-head); font-weight: 700;
+    font-size: 15px; color: var(--accent); }
+.bfa-clause-head { font-weight: 700; font-size: 18px !important;
+    line-height: 1.5 !important; color: var(--ink); margin: 0 0 10px !important; }
+.bfa-excerpt { font-size: 17px; line-height: 1.8; color: var(--ink);
+    white-space: pre-line; }
+.bfa-whole { margin-top: 12px; }
+.bfa-whole summary, .bfa-other summary {
+    cursor: pointer; list-style: none; display: inline-flex;
+    align-items: center; min-height: 44px; font-weight: 700;
+    color: var(--accent); text-decoration: underline;
+    text-underline-offset: 3px; font-size: 15px; }
+.bfa-whole summary::-webkit-details-marker,
+.bfa-other summary::-webkit-details-marker { display: none; }
+.bfa-page .bfa-whole summary::before { content: "+"; display: inline-block;
+    width: 1.2em; text-decoration: none; }
+.bfa-page .bfa-whole[open] summary::before { content: "−"; }
+.bfa-page > .bfa-whole[open] ~ .bfa-excerpt { display: none; }
+.bfa-whole:focus-within summary, .bfa-other summary:focus-visible {
+    outline: 2px solid var(--brand); outline-offset: 3px; border-radius: 6px; }
+.bfa-whole[open] .bfa-excerpt { margin-top: 6px; font-size: 16px;
+    background: var(--surface); border-radius: 14px; padding: 14px 16px; }
+.st-key-related { background: var(--surface); border-radius: 20px;
+    padding: 20px 22px 14px; margin-top: 16px; gap: 8px !important; }
+.st-key-chunks { margin-top: 16px; }
+
+/* --------------------------------------------------------- the FAQ */
+.st-key-faq_search { position: relative; z-index: 3;
+    width: min(var(--w), calc(100% - 2 * var(--g))) !important;
+    margin: -44px auto 0 !important; background: var(--card);
+    border-radius: 20px; box-shadow: var(--shadow); padding: 12px;
+    flex-direction: row !important; flex-wrap: wrap; align-items: center;
+    gap: 12px !important; }
+.st-key-faq_search > .st-key-faq_q { flex: 1 1 320px; min-width: 0; }
+.st-key-faq_search > :not(.st-key-faq_q) { flex: 0 1 auto; width: auto !important; }
+.st-key-faq_search [data-testid="stTextInputRootElement"] { min-height: 56px;
+    background: var(--field) !important; border-color: var(--field) !important;
+    position: relative; }
+.st-key-faq_search [data-testid="stTextInputRootElement"]::before {
+    content: ""; position: absolute; left: 16px; top: calc(50% - 10px);
+    width: 20px; height: 20px; background: var(--muted); z-index: 1;
+    -webkit-mask: var(--i-search) center / contain no-repeat;
+    mask: var(--i-search) center / contain no-repeat; }
+.st-key-faq_search [data-testid="stTextInputField"] { font-size: 17px !important;
+    padding-left: 46px !important; }
+.st-key-faq_search [data-testid="stButtonGroup"] [role="radiogroup"],
+.st-key-faq_search [data-testid="stButtonGroup"] > div { gap: 6px !important;
+    flex-wrap: wrap; }
+.st-key-faq_search [data-testid="stButtonGroup"] button {
+    min-height: 44px; padding: 0 15px !important; border-radius: 999px !important;
+    background: var(--card) !important; color: var(--ink) !important;
+    border: 1px solid var(--line) !important; gap: 7px; }
+.st-key-faq_search [data-testid="stButtonGroup"] button * {
+    color: inherit !important; font-size: 15px; font-weight: 500;
+    white-space: pre; }
+.st-key-faq_search [data-testid="stButtonGroup"] button:nth-child(2)::before,
+.st-key-faq_search [data-testid="stButtonGroup"] button:nth-child(3)::before {
+    content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--dabi); }
+.st-key-faq_search [data-testid="stButtonGroup"] button:nth-child(3)::before {
+    background: var(--progoti); }
+.st-key-faq_search [data-testid="stButtonGroup"] button[aria-checked="true"],
+.st-key-faq_search [data-testid="stButtonGroup"] button[aria-pressed="true"],
+.st-key-faq_search [data-testid="stButtonGroup"] button[kind*="Active"] {
+    background: var(--ink) !important; color: var(--bg) !important;
+    border-color: var(--ink) !important; }
+.st-key-faq_search [data-testid="stButtonGroup"] button[aria-checked="true"] *,
+.st-key-faq_search [data-testid="stButtonGroup"] button[kind*="Active"] * {
+    font-weight: 700; }
+.st-key-faq_list { margin-top: 40px !important; gap: 10px !important; }
+.bfa-count { font-size: 15px !important; color: var(--muted); margin: 0 !important; }
+/* The items: a grey row with its seam; open, white with a pink seam. */
+.st-key-faq_list [data-testid="stExpander"] > details {
+    position: relative; background: var(--surface) !important; border: 0 !important;
+    border-radius: 20px !important; box-shadow: var(--shadow-item);
+    --seam-m: var(--seam-13); --si: 7px; transition: transform .2s; }
+.st-key-faq_list [data-testid="stExpander"] > details:not([open]):hover {
+    transform: translateY(-2px); }
+.st-key-faq_list [data-testid="stExpander"] > details[open] {
+    background: var(--card) !important; --seam-c: var(--seam-pink);
+    box-shadow: 0 0 0 1px var(--line), var(--shadow); }
+.st-key-faq_list [data-testid="stExpander"] > details > summary {
+    background: transparent !important; min-height: 64px; position: relative;
+    z-index: 1; padding: 18px 24px !important; border-radius: 20px;
+    border: 0 !important;
+    display: flex; align-items: center; gap: 16px; }
+.st-key-faq_list [data-testid="stExpander"] > details > summary [data-testid="stMarkdownContainer"],
+.st-key-faq_list [data-testid="stExpander"] > details > summary > span { flex: 1 1 auto; }
+.st-key-faq_list [data-testid="stExpander"] > details > summary p {
+    font-size: 19px !important; font-weight: 600; color: var(--ink) !important;
+    line-height: 1.4 !important; }
+.st-key-faq_list [data-testid="stExpander"] > details > summary p strong {
+    display: inline-block; width: 66px; font-family: var(--font-head);
+    font-size: 14px; font-weight: 800; color: var(--accent); vertical-align: 1px; }
+.st-key-faq_list [data-testid="stExpander"] > details > summary p :is(code, em) {
+    float: right; display: inline-flex; align-items: center; gap: 5px;
+    margin: 4px 0 0 10px; padding: 0; background: transparent !important;
+    font-family: var(--font-text) !important; font-style: normal;
+    font-size: 13px; font-weight: 500; color: var(--muted) !important; }
+.st-key-faq_list [data-testid="stExpander"] > details > summary p :is(code, em)::before {
+    content: ""; width: 9px; height: 9px; border-radius: 3px; background: var(--dabi); }
+.st-key-faq_list [data-testid="stExpander"] > details > summary p em::before {
+    background: var(--progoti); }
+/* The chevron: Streamlit's arrow (right / down), moved to the row's end
+   and turned to point down closed and up open, in magenta. */
+.st-key-faq_list [data-testid="stExpander"] summary > span { flex: 1 1 auto;
+    display: flex; align-items: center; gap: 12px; }
+/* the arrow's wrapper is the row's first child */
+.st-key-faq_list [data-testid="stExpander"] summary > span > :first-child {
+    order: 2; margin-left: auto; flex: none; }
+.st-key-faq_list [data-testid="stExpander"] summary [data-testid="stIconMaterial"] {
+    color: var(--accent) !important; transform: rotate(90deg); transition: transform .2s; }
+.st-key-faq_list [data-testid="stExpander"] details[open] > summary [data-testid="stIconMaterial"],
+.st-key-faq_list [data-testid="stExpander"] > details[open] > summary [data-testid="stIconMaterial"] {
+    transform: rotate(180deg); }
+/* The answer on the left two-thirds; the lotus centred in the rest. */
+.st-key-faq_list [data-testid="stExpanderDetails"] {
+    padding: 0 calc(33% + 28px) 26px 90px !important; position: relative;
+    z-index: 1; border: 0 !important; min-height: 236px; }
+.st-key-faq_list [data-testid="stExpanderDetails"]::after {
+    content: ""; position: absolute; top: 50%; right: calc(16.5% - 105px + 14px);
+    width: 210px; aspect-ratio: 1; transform: translateY(-50%);
+    background: var(--accent); opacity: .4; pointer-events: none;
+    -webkit-mask: var(--lotus) center / contain no-repeat;
+    mask: var(--lotus) center / contain no-repeat; }
+.st-key-faq_list .bfa-answer, .st-key-faq_list .bfa-faq-en {
+    font-size: 17px; line-height: 1.65; }
+.bfa-faq-actions { display: flex; flex-wrap: wrap; gap: 4px 14px; align-items: center;
+    margin-top: 8px; }
+.bfa-faq-actions > details[open] { flex-basis: 100%; }
+.bfa-faq-actions .bfa-whole { margin-top: 0; }
+.bfa-clause-link summary { text-decoration: underline; }
+.bfa-excerpt-src { font-size: var(--small) !important; color: var(--muted);
+    margin: 4px 0 0 !important; }
+.bfa-clause-link .sq { margin-right: 7px; }
+.bfa-other summary { text-decoration: none; background: transparent;
+    border: 1px solid var(--line); border-radius: 999px; padding: 0 14px;
+    font-size: 14px; }
+.bfa-other[open] summary { margin-bottom: 12px; }
+.bfa-other .bfa-faq-q { margin-bottom: 8px !important; }
+.bfa-lotus { display: block; aspect-ratio: 1; background: var(--accent); opacity: .4;
+    -webkit-mask: var(--lotus) center / contain no-repeat;
+    mask: var(--lotus) center / contain no-repeat; }
+.bfa-lotus.hint { width: 64px; height: 64px; flex: none; opacity: .55; }
+.bfa-lotus.corner { position: absolute; right: -34px; bottom: -34px;
+    width: 170px; height: 170px; opacity: .18; pointer-events: none; }
+/* "Not in the list?": the dark box. */
+.st-key-faq_more { margin: 24px auto 0 !important; background: var(--inverse);
+    color: var(--inverse-ink); border-radius: 24px; padding: 28px 32px;
+    box-shadow: var(--shadow-dark); --seam-c: var(--seam-dark);
+    display: grid !important; grid-template-columns: minmax(0, 1fr) auto;
+    align-items: center; gap: 16px !important; overflow: hidden; }
+.st-key-faq_more [data-testid="stMarkdownContainer"] h2.bfa-h2 {
+    color: var(--inverse-ink) !important; font-size: 30px !important; }
+.st-key-faq_more p { color: var(--inverse-muted); font-size: 16px !important;
+    margin: 6px 0 0 !important; }
+.st-key-faq_more [data-testid="stBaseButton-primary"] {
+    background: var(--inverse-btn) !important; border-color: var(--inverse-btn) !important;
+    min-height: 52px; padding: 0 24px !important; }
+.st-key-faq_more [data-testid="stBaseButton-primary"] p {
+    color: var(--inverse-btn-ink) !important; font-size: 17px; }
+
+/* --------------------------------------------------------- the quiz */
+.st-key-quiz { margin-top: 40px !important; }
+.st-key-quiz > [data-testid="stHorizontalBlock"] { gap: 40px; }
+.qz-card { margin: 0 0 24px; }
+.qz-num { font-size: 16px !important; color: var(--muted); margin: 0 0 8px !important; }
+.qz-q, [data-testid="stMarkdownContainer"] h2.qz-q {
+    font-family: var(--font-head) !important; font-weight: 700 !important;
+    color: var(--ink) !important; margin: 0 !important; padding: 0 !important;
+    max-width: min(100%, 700px); line-height: 1.3 !important; }
+.qz-q.xl { font-size: 40px !important; }
+.qz-q.l { font-size: 34px !important; }
+.qz-q.m { font-size: 30px !important; }
+/* THE OPTIONS: buttons styled as tiles -- A-D key, the value, a tag slot;
+   the answered tiles keep the same grid, so nothing moves. */
+[class*="st-key-qz_tiles_"] { counter-reset: opt; gap: 12px !important; }
+[class*="st-key-qz_tiles_"] [data-testid="stHorizontalBlock"] { gap: 12px !important; }
+[data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"] {
+    counter-increment: opt; position: relative; min-height: 92px;
+    padding: 14px 22px !important; border: 0 !important; border-radius: 18px !important;
+    background: var(--surface) !important; color: var(--ink) !important;
+    box-shadow: var(--shadow-item); justify-content: flex-start; gap: 16px;
+    --seam-m: var(--seam-11); --si: 7px; transition: transform .12s, background .2s; }
+[data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"]::before {
+    content: counter(opt, upper-alpha); flex: none; width: 34px; height: 34px;
+    border-radius: 10px; background: var(--key); color: var(--key-ink);
+    display: flex; align-items: center; justify-content: center;
+    font: 700 15px/1 var(--font-text); }
+[data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"] > div,
+[data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"] [data-testid="stMarkdownContainer"] {
+    justify-content: flex-start !important; text-align: left !important; width: auto; }
+[data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"] p {
+    font-size: 24px !important; font-weight: 700 !important; line-height: 1.3;
+    color: var(--ink) !important; white-space: normal; text-align: left; }
+[data-testid="stMain"] .st-key-qz_tiles_l [data-testid="stBaseButton-secondary"] p {
+    font-size: 20px !important; }
+[data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"]:focus-visible {
+    background: var(--tint) !important; }
+[data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"]:active {
+    transform: scale(.98); }
+.qz-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.qz-tile { position: relative; min-height: 92px; padding: 14px 22px; border-radius: 18px;
+    background: var(--surface); color: var(--ink); box-shadow: var(--shadow-item);
+    display: grid; grid-template-columns: 34px minmax(0, 1fr) auto;
+    align-items: center; gap: 16px; --seam-m: var(--seam-11); --si: 7px; }
+.qz-key { width: 34px; height: 34px; border-radius: 10px; background: var(--key);
+    color: var(--key-ink); display: flex; align-items: center; justify-content: center;
+    font-weight: 700; font-size: 15px; }
+.qz-opt { font-size: 24px; font-weight: 700; line-height: 1.3; }
+.qz-grid.l .qz-opt { font-size: 20px; }
+.qz-tile .tag { font-size: 15px; font-weight: 600; white-space: nowrap; }
+.qz-tile.dim { color: var(--dim); }
+.qz-tile.right, .qz-tile.both { background: var(--right); color: var(--right-ink);
+    --seam-c: var(--seam-right); animation: qz-pop .35s ease; }
+.qz-tile.right .qz-key, .qz-tile.both .qz-key { background: var(--right-key);
+    color: var(--right-key-ink); }
+.qz-tile.wrong { background: var(--wrong); color: var(--wrong-ink);
+    --seam-c: var(--seam-wrong); animation: qz-shake .4s ease; }
+.qz-tile.wrong .qz-key { background: transparent; color: inherit;
+    box-shadow: inset 0 0 0 1.5px currentColor; }
+.qz-tile.wrong .qz-opt { text-decoration: line-through; text-decoration-thickness: 3px; }
+@keyframes qz-pop { 40% { transform: scale(1.04); } }
+@keyframes qz-shake { 20% { transform: translateX(-7px); } 40% { transform: translateX(7px); }
+                      60% { transform: translateX(-4px); } 80% { transform: translateX(4px); } }
+/* Before an answer: a small lotus, one line, two kantha rows. */
+.qz-hint { display: flex; align-items: center; gap: 18px; padding: 18px 4px 0; }
+.qz-hint > div { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 8px; }
+.qz-hint p { margin: 0 !important; font-size: 17px !important; color: var(--muted); }
+.qz-hint .bfa-kantha .mag { stroke: var(--accent); opacity: .55; }
+.qz-hint .bfa-kantha .faint { stroke: var(--accent); opacity: .22; }
+/* The feedback panel: slides up, with Next inside it. */
+[class*="st-key-qz_fb_"] { margin-top: 24px; padding: 22px 24px; border-radius: 20px;
+    gap: 20px !important; flex-wrap: wrap; box-shadow: var(--shadow-item);
+    --seam-c: var(--seam-pink); --seam-m: var(--seam-13); --si: 8px;
+    animation: qz-slide .4s cubic-bezier(.2, .8, .2, 1) both; }
+.st-key-qz_fb_right { background: var(--fb-right); }
+.st-key-qz_fb_wrong { background: var(--fb-wrong); }
+[class*="st-key-qz_fb_"] > :first-child { flex: 1 1 320px; min-width: 0; }
+@keyframes qz-slide { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+.qz-verdict { font-family: var(--font-head); font-weight: var(--hw);
+    font-size: 24px !important; line-height: 1.3 !important;
+    letter-spacing: var(--track-2); margin: 0 0 6px !important; }
+.st-key-qz_fb_right .qz-verdict { color: var(--fb-head-right); }
+.st-key-qz_fb_wrong .qz-verdict { color: var(--fb-head-wrong); }
+.qz-exp { font-size: 16px; line-height: 1.6; color: var(--ink); }
+.qz-exp p { margin: 0 0 6px !important; }
+.qz-exp .bfa-steps li { padding-left: 40px; min-height: 28px; }
+.qz-exp .bfa-steps li::before { width: 28px; height: 28px; font-size: 14px;
+    line-height: 28px; background: var(--card); }
+.qz-clause { margin-top: 4px; }
+.qz-cite { font-size: 15px !important; color: var(--accent); font-weight: 700;
+    margin: 6px 0 0 !important; }
+.st-key-qz_next [data-testid^="stBaseButton"] {
+    min-height: 52px; padding: 0 26px !important;
+    background: var(--next) !important; color: var(--next-ink) !important;
+    border: 1px solid var(--next) !important; border-radius: 14px !important; }
+.st-key-qz_next [data-testid^="stBaseButton"] p { color: var(--next-ink) !important;
+    font-size: 17px !important; font-weight: 700 !important; }
+.st-key-qz_next [data-testid^="stBaseButton"]:hover,
+.st-key-qz_next [data-testid^="stBaseButton"]:focus-visible {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--brand) !important; }
+/* This round. */
+.st-key-qz_side { background: var(--surface-2); border-radius: 24px; padding: 26px;
+    box-shadow: var(--shadow-tile); gap: 18px !important; overflow: hidden; }
+.qz-score-wrap { display: flex; flex-direction: column; gap: 18px; }
+.qz-score-wrap.strip { display: none; }
+.qz-score { margin: 0 !important; display: flex; align-items: baseline; gap: 10px;
+    flex-wrap: wrap; }
+.qz-score .big { font-family: var(--font-head); font-size: 84px; line-height: .85;
+    font-weight: var(--hw); letter-spacing: var(--h1-track); color: var(--ink); }
+.qz-score .of { color: var(--dim); }
+.qz-score .sofar { font-size: 16px; color: var(--muted); }
+.qz-marks, .qz-legend { list-style: none; padding: 0 !important; margin: 0 !important; }
+.qz-marks { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.qz-marks li { margin: 0 !important; }
+.qz-mark, .qz-dot { display: block; aspect-ratio: 1; box-sizing: border-box;
+    border-radius: 4px; background: var(--todo); }
+.qz-mark.right, .qz-dot.right { background: var(--right); animation: qz-mark .45s cubic-bezier(.2, .8, .2, 1); }
+.qz-mark.wrong, .qz-dot.wrong { background: transparent; border: 2px solid var(--ink);
+    border-radius: 50%; transform: scale(.8); }
+.qz-mark.now, .qz-dot.now { background: transparent; border: 2px solid var(--ink);
+    border-radius: 50%; box-shadow: 0 0 0 2px var(--surface-2), 0 0 0 4px var(--brand); }
+@keyframes qz-mark { 0% { transform: scale(.3); } 70% { transform: scale(1.2); } }
+.qz-legend { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+.qz-legend li { display: inline-flex; align-items: center; gap: 6px; margin: 0 !important;
+    font-size: 14px; color: var(--muted); }
+.qz-legend .qz-mark { width: 12px; height: 12px; animation: none; }
+.qz-legend .qz-mark.wrong { width: 12px; transform: none; border-radius: 4px; }
+.st-key-qz_side .st-key-qz_restart [data-testid="stBaseButton-secondary"],
+.st-key-qz_how_m .st-key-qz_restart_m [data-testid="stBaseButton-secondary"] {
+    min-height: 44px; border: 0 !important; background: var(--key) !important;
+    border-radius: 12px !important; }
+.st-key-qz_side .st-key-qz_restart [data-testid="stBaseButton-secondary"] p,
+.st-key-qz_how_m .st-key-qz_restart_m [data-testid="stBaseButton-secondary"] p {
+    color: var(--key-ink) !important; font-size: 15px !important; }
+.qz-divider { height: 4px; background: var(--seam-grey);
+    -webkit-mask: var(--rule) 0 0 / 100% 4px no-repeat; mask: var(--rule) 0 0 / 100% 4px no-repeat; }
+.qz-how { display: flex; flex-direction: column; gap: 12px; position: relative; z-index: 1; }
+.qz-how ol { list-style: none; margin: 0 !important; padding: 0 !important;
+    display: flex; flex-direction: column; gap: 10px; max-width: 70%; }
+.qz-how li { display: grid; grid-template-columns: 26px minmax(0, 1fr); gap: 8px;
+    margin: 0 !important; font-size: 15px; line-height: 1.45; color: var(--muted); }
+.qz-how .no { width: 24px; height: 24px; border-radius: 50%; background: var(--key);
+    color: var(--accent); font-weight: 800; font-size: 13px; display: flex;
+    align-items: center; justify-content: center; }
+.qz-note { font-size: var(--small) !important; color: var(--muted); margin: 4px 0 0 !important; }
+.st-key-qz_how_m { display: none !important; }
+.vh { position: absolute !important; width: 1px; height: 1px; overflow: hidden;
+    clip: rect(0 0 0 0); white-space: nowrap; }
+/* The quiz's empty states (quiz_app.render_quiz) */
+.qz-band { width: calc(100% - 2 * var(--g)); max-width: var(--w);
+    margin: 36px auto 0; }
+.qz-band .qz-card { background: var(--surface); border-radius: 20px; padding: 22px; }
+
+/* ------------------------------------------------------- the footer */
+.bfa-footer { margin-top: 56px !important; padding: 20px var(--edge) 28px;
+    border-top: 1px solid var(--line); display: flex; flex-wrap: wrap;
+    gap: 8px 32px; justify-content: space-between; align-items: baseline; }
+.bfa-footer .note { font-size: 14px !important; line-height: 1.55 !important;
+    color: var(--muted); max-width: 640px; margin: 0 !important; }
+.bfa-footer .name { font-weight: 700; font-size: 14px !important;
+    color: var(--ink); margin: 0 !important; }
+
+/* ------------------------------------------- Streamlit's own widgets */
+[data-testid="stWidgetLabel"], [data-testid="stWidgetLabel"] p {
+    color: var(--muted) !important; font-size: var(--chrome); }
+[data-testid="stTextInputRootElement"] {
+    background-color: var(--card) !important;
+    border: 1.5px solid var(--line) !important; border-radius: 14px !important; }
+[data-testid="stTextInputRootElement"]:focus-within {
+    border-color: var(--brand) !important;
+    box-shadow: 0 0 0 3px var(--tint) !important; }
+[data-testid="stTextInputField"] { font-size: 16px;
+    color: var(--ink) !important; -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink); background-color: transparent !important;
+    padding-inline: 18px !important; }
+[data-testid="stTextInputField"]::placeholder { color: var(--muted);
+    -webkit-text-fill-color: var(--muted); opacity: 1; }
+
+/* Primary buttons: the deep magenta (light) or #D1007E (dark), white
+   text -- white on #EC008C is 4.25:1, under the 4.5:1 a label needs. */
+[data-testid="stBaseButton-primaryFormSubmit"],
+[data-testid="stBaseButton-primary"] {
+    background-color: var(--btn) !important; border-color: var(--btn) !important;
+    color: var(--btn-ink) !important; border-radius: 14px !important;
+    min-height: 48px; padding: 0 22px !important; }
+[data-testid="stBaseButton-primaryFormSubmit"] p,
+[data-testid="stBaseButton-primary"] p { color: var(--btn-ink) !important;
+    font-size: 16px; font-weight: 700; }
+[data-testid="stBaseButton-primaryFormSubmit"]:hover,
+[data-testid="stBaseButton-primary"]:hover,
+[data-testid="stBaseButton-primaryFormSubmit"]:focus-visible,
+[data-testid="stBaseButton-primary"]:focus-visible {
+    box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--brand) !important; }
+/* The form's download button (F-48): magenta, with a download arrow. */
+[data-testid="stMain"] .stDownloadButton [data-testid="stBaseButton-primary"] {
+    min-height: 44px; padding: 0 18px 0 44px !important; border-radius: 12px !important;
+    position: relative; }
+[data-testid="stMain"] .stDownloadButton [data-testid="stBaseButton-primary"]::before {
+    content: ""; position: absolute; left: 18px; top: calc(50% - 9px);
+    width: 18px; height: 18px; background: var(--btn-ink);
+    -webkit-mask: var(--i-down) center / contain no-repeat;
+    mask: var(--i-down) center / contain no-repeat; }
+
+/* SECONDARY BUTTONS: Yes / Report a problem (buttons, or links to the
+   feedback form) and the like. OUTLINED in the link colour on the page,
+   and on hover the magenta tint -- never a magenta fill, which is the
+   page's one main action. IN stMain ONLY: Streamlit's own local-server
+   card is outside it and keeps its own look. */
+[data-testid="stMain"] [data-testid="stBaseButton-secondary"],
+[data-testid="stMain"] [data-testid="stBaseLinkButton-secondary"] {
+    background-color: var(--card) !important; color: var(--accent) !important;
+    border: 1.5px solid var(--accent) !important; border-radius: 12px !important;
+    min-height: 44px; }
+[data-testid="stMain"] [data-testid="stBaseButton-secondary"] p,
+[data-testid="stMain"] [data-testid="stBaseLinkButton-secondary"] p,
+[data-testid="stMain"] [data-testid="stBaseLinkButton-secondary"] span {
+    color: var(--accent) !important; font-size: var(--chrome); font-weight: 700; }
+[data-testid="stMain"] [data-testid="stBaseButton-secondary"]:hover,
+[data-testid="stMain"] [data-testid="stBaseButton-secondary"]:focus-visible,
+[data-testid="stMain"] [data-testid="stBaseLinkButton-secondary"]:hover,
+[data-testid="stMain"] [data-testid="stBaseLinkButton-secondary"]:focus-visible {
+    background-color: var(--tint) !important; }
+
+/* DISABLED, every button: must still read, and look unavailable. */
+[data-testid="stMain"] [data-testid^="stBaseButton"]:disabled,
+[data-testid="stMain"] [data-testid="stButtonGroup"] button:disabled {
+    background-color: var(--surface-2) !important; color: var(--muted) !important;
+    border-color: var(--line) !important; box-shadow: none !important;
+    cursor: not-allowed; }
+[data-testid="stMain"] [data-testid^="stBaseButton"]:disabled p {
+    color: var(--muted) !important; }
+
+/* Expanders (the clause list; FAQ rows are styled above) */
+details:not([open]) [data-testid="stExpanderDetails"] { display: none; }
+[data-testid="stExpander"] > details { background-color: var(--card) !important;
+    border-color: var(--line) !important; border-radius: 16px !important; }
+[data-testid="stExpander"] > details > summary { color: var(--ink) !important;
+    background-color: transparent !important; min-height: 44px; }
+[data-testid="stExpander"] > details > summary p { font-size: 16px; font-weight: 600; }
+[data-testid="stExpander"] > details > summary:hover { color: var(--accent) !important; }
+[data-testid="stExpander"] > details > summary [data-testid="stIconMaterial"] {
+    color: var(--accent) !important; }
+.bfa-chunk { display: flex; flex-wrap: wrap; gap: 4px 16px;
+    align-items: baseline; padding: 9px 0; border-bottom: 1px solid var(--line);
+    font-size: var(--chrome); color: var(--ink); }
+.bfa-chunk .id { min-width: 180px; }
+.bfa-chunk .cl, .bfa-chunk .sc { color: var(--muted); }
+.bfa-chunk .cited { font-size: 11px; font-weight: 700; color: var(--accent);
+    border: 1px solid var(--accent); border-radius: 4px; padding: 1px 5px; }
+.bfa-quote { flex: 1 0 100%; border-left: 3px solid var(--line);
+    padding: 2px 0 2px 10px; margin-top: 2px; color: var(--ink); }
+.bfa-quote .h { display: block; color: var(--muted); font-size: 12px;
+    margin-bottom: 2px; }
+.bfa-quote q { quotes: none; }
+.bfa-orphan { background: var(--tint); border-radius: 14px;
+    padding: 10px 14px; margin: 4px 0 12px; font-size: var(--chrome);
+    color: var(--ink); }
+.bfa-orphan .k { font-weight: 700; }
+
+[data-testid="stSpinner"] span { border-top-color: var(--brand) !important; }
+[data-testid="stSpinner"] p { color: var(--muted); }
+
+/* ------------------------------------------------- narrower screens */
+@media (max-width: 1100px) {
+  .bfa-hero .bfa-h1, .bfa-hero h1, .bfa-hero.faq h1, .bfa-hero.quiz h1 {
+      font-size: var(--h1-md) !important; }
+  .bfa-hero-art { max-width: 360px; }
+}
+/* Below 900px the logo row and the nav row are two rows; the tiles and
+   the cards stack. */
+@media (max-width: 900px) {
+  .bfa-top { height: var(--head-h); background: var(--top-bg); }
+  .st-key-tabs > div > [role="tablist"] {
+      padding-left: var(--g) !important; padding-right: var(--g) !important;
+      min-height: 52px; }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"] { min-height: 52px; }
+  /* the tiles and the cards stack; the chip row and the heading row
+     are rows of their own and keep wrapping */
+  .st-key-tiles [data-testid="stHorizontalBlock"]:not(.st-key-topic_chips),
+  .st-key-checked [data-testid="stHorizontalBlock"]:not(.st-key-checked_head) {
+      flex-direction: column; }
+  .st-key-tiles [data-testid="stColumn"], .st-key-checked [data-testid="stColumn"] {
+      width: 100% !important; flex: 1 1 auto !important; }
+}
+
+/* ------------------------------------------------------------ phones */
+@media (max-width: 640px) {
+  /* THE HEADER: the logo, the short language pill and the theme button. */
+  .bfa-logo { width: 68px; margin-right: 0; }
+  .bfa-divider, .bfa-appname { display: none; }
+  .st-key-go_home { width: 84px; }
+  /* in the logo row, at the top */
+  .st-key-prefs { top: 0; height: var(--head-h) !important;
+      padding: 0 var(--g) !important; justify-content: flex-end !important; }
+  .st-key-prefs button[role="radio"] { min-height: 38px !important; padding: 0 12px !important; }
+  [data-testid="stMain"] [class*="st-key-theme_to_"] button {
+      width: 44px; height: 44px; min-height: 44px !important; }
+  /* THE NAV: a bottom tab bar with icons; the open page in a pink pill.
+     THE APP'S OWN TAB ROW ONLY (2026-11-29): ".st-key-tabs [role=tablist]"
+     also caught an answer's clause tabs, pinned them over the nav as pills. */
+  .st-key-tabs > div > [role="tablist"] {
+      position: fixed !important; left: 0; right: 0; bottom: 0; z-index: 50;
+      min-height: 0; padding: 6px 8px calc(6px + env(safe-area-inset-bottom)) !important;
+      background: var(--bg) !important; border-top: 1px solid var(--line) !important;
+      box-shadow: var(--shadow-item); gap: 4px; align-items: stretch;
+      flex-wrap: nowrap !important; overflow: visible; }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"] { flex: 1 1 0; min-height: 56px; padding: 6px 4px;
+      border-radius: 16px; flex-direction: column; justify-content: center; gap: 3px; }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"]::before { content: ""; width: 22px; height: 22px;
+      flex: none; background: var(--muted);
+      -webkit-mask: var(--i-ask) center / contain no-repeat;
+      mask: var(--i-ask) center / contain no-repeat; }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"]:nth-child(2)::before {
+      -webkit-mask-image: var(--i-faq); mask-image: var(--i-faq); }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"]:nth-child(3)::before {
+      -webkit-mask-image: var(--i-quiz); mask-image: var(--i-quiz); }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"] p { font-size: 12px; font-weight: 600;
+      line-height: 1.2; text-align: center; white-space: normal;
+      color: var(--muted) !important; opacity: 1; }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"][aria-selected="true"] { background: var(--nav); }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"][aria-selected="true"]::before { background: var(--nav-ink); }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"][aria-selected="true"] p { color: var(--nav-ink) !important; }
+  .st-key-tabs > div > [role="tablist"] [data-testid="stTab"][aria-selected="true"]::after { display: none; }
+  [data-testid="stTabsScrollLeft"], [data-testid="stTabsScrollRight"] { display: none !important; }
+  [data-testid="stMain"] { padding-bottom: 76px; }
+  /* THE HERO: smaller; the art under the line, full width. */
+  .bfa-hero-in, .bfa-hero.faq .bfa-hero-in, .bfa-hero.quiz .bfa-hero-in {
+      grid-template-columns: 1fr; gap: 20px; padding: 24px var(--g) 96px; }
+  .bfa-hero.faq .bfa-hero-in { padding-bottom: 76px; }
+  .bfa-hero.quiz .bfa-hero-in { padding-bottom: 40px; }
+  .bfa-hero .bfa-h1, .bfa-hero h1, .bfa-hero.faq h1, .bfa-hero.quiz h1 {
+      font-size: var(--h1-sm) !important; }
+  .bfa-lede, .bfa-hero.faq .bfa-lede, .bfa-hero.quiz .bfa-lede { font-size: 17px !important; }
+  .bfa-hero-art { justify-self: center; }
+  .bfa-hero.home .bfa-illus { width: 80%; margin: 0 auto; }
+  .bfa-frame.tilt-l { --tilt: -2deg; }
+  .bfa-frame.tilt-r { --tilt: 2deg; }
+  .bfa-star.far { display: none; }
+  .bfa-sew.home { width: 360px; left: auto; right: -40px; margin-left: 0; bottom: -40px; }
+  /* FAQ and quiz: the curve's flat middle runs through the gap between
+     the line and the photo; its left end dips behind the photo. Anchored
+     to the photo's height: the hero's foot padding + the frame (44px of
+     frame and credit + a 3:2 photo the column's width less 24px) + half
+     the gap (17px) - the flat middle's height in the curve (123px). */
+  .bfa-hero.faq .bfa-hero-art, .bfa-hero.quiz .bfa-hero-art { margin-top: 14px; }
+  .bfa-sew.faq, .bfa-sew.quiz { width: 700px; left: -100px; margin-left: 0;
+      bottom: calc(var(--pb) - 62px + (100vw - 2 * var(--g) - 24px) * 2 / 3); }
+  .bfa-sew.faq { --pb: 76px; }
+  .bfa-sew.quiz { --pb: 40px; }
+  .st-key-qcard { margin-top: -72px !important; padding: 18px 16px 16px; border-radius: 20px; }
+  .st-key-ask [data-testid="stForm"] > [data-testid="stVerticalBlock"] {
+      flex-direction: column; align-items: stretch; }
+  .st-key-ask .st-key-ask_submit,
+  .st-key-ask [data-testid="stFormSubmitButton"],
+  .st-key-ask [data-testid="stBaseButton-primaryFormSubmit"] { width: 100% !important; }
+  .st-key-qcard [data-testid="stTextInputRootElement"] { min-height: 52px; }
+  .bfa-h2, [data-testid="stMarkdownContainer"] h2.bfa-h2 { font-size: 32px !important; }
+  .bfa-h2.sm, [data-testid="stMarkdownContainer"] h2.bfa-h2.sm { font-size: 28px !important; }
+  .st-key-tiles { margin-top: 56px !important; }
+  .st-key-tile_clause, .st-key-tile_quiz, .st-key-tile_topic, .st-key-tile_talk {
+      padding: 22px 20px; min-height: 0; }
+  /* Streamlit stacks a horizontal container on a phone; these stay rows. */
+  .st-key-topic_chips { flex-direction: row !important; flex-wrap: wrap !important; }
+  .st-key-topic_chips > * { width: auto !important; flex: none !important; }
+  .st-key-checked_head { flex-direction: column !important;
+      align-items: flex-start !important; }
+  .st-key-checked { margin-top: 40px !important; }
+  /* the frame is tilted: its corner reaches about 6px below its box, and
+     the heading keeps 24px clear of it */
+  .st-key-tile_quiz .bfa-frame { margin-bottom: 24px !important; }
+  /* a long status pill wraps on a phone rather than run off the row */
+  [data-testid="stExpander"] summary .stMarkdownBadge {
+      white-space: normal; border-radius: 12px; }
+  [class*="st-key-chk_F"] { min-height: 0; height: auto; }
+  .bfa-chk { min-height: 0; }
+  .bfa-footer { padding-bottom: 32px; }
+  /* The answer: the follow-up box fixed above the tab bar. */
+  .st-key-answer_view { margin-top: 20px !important; }
+  .bfa-answer-card .bfa-answer, .bfa-answer-card .bfa-faq-en { font-size: 20px; }
+  .st-key-answer_view .st-key-ask { position: fixed; left: 0; right: 0;
+      bottom: calc(68px + env(safe-area-inset-bottom)); z-index: 40; margin: 0;
+      border-radius: 18px 18px 0 0; background: var(--card); box-shadow: var(--shadow);
+      padding: 10px 16px 12px; }
+  .st-key-answer_view .st-key-ask [data-testid="stWidgetLabel"] { display: none; }
+  .st-key-answer_view .st-key-ask [data-testid="stForm"] > [data-testid="stVerticalBlock"] {
+      flex-direction: row; }
+  .st-key-answer_view .st-key-ask .st-key-ask_submit,
+  .st-key-answer_view .st-key-ask [data-testid="stBaseButton-primaryFormSubmit"] {
+      width: auto !important; min-height: 48px; }
+  .st-key-answer_view ~ * .bfa-footer, .bfa-footer { padding-bottom: 32px; }
+  .st-key-manual { padding: 18px; }
+  .bfa-page { padding: 18px; }
+  /* The FAQ: the filter pills one row that scrolls; label above value; no lotus. */
+  .st-key-faq_search { margin-top: -40px !important; padding: 10px; }
+  .st-key-faq_search [data-testid="stButtonGroup"] { width: 100%; }
+  .st-key-faq_search [data-testid="stButtonGroup"] [role="radiogroup"],
+  .st-key-faq_search [data-testid="stButtonGroup"] > div {
+      flex-wrap: nowrap !important; overflow-x: auto; scrollbar-width: none; }
+  .st-key-faq_search [data-testid="stButtonGroup"] button { flex: none; }
+  .st-key-faq_list [data-testid="stExpander"] > details > summary { padding: 14px 16px !important; }
+  .st-key-faq_list [data-testid="stExpander"] > details > summary p { font-size: 17px !important; }
+  .st-key-faq_list [data-testid="stExpander"] > details > summary p strong { display: block; width: auto; }
+  .st-key-faq_list [data-testid="stExpanderDetails"] { padding: 0 16px 18px !important;
+      min-height: 0; }
+  .st-key-faq_list [data-testid="stExpanderDetails"]::after { display: none; }
+  .bfa-facts li.kv { grid-template-columns: 1fr; }
+  .st-key-faq_more { grid-template-columns: 1fr; padding: 24px 20px; }
+  /* The quiz: the strip above, the panel's steps below, options by size. */
+  .st-key-quiz { margin-top: 24px !important; }
+  .st-key-qz_side { display: none !important; }
+  .qz-score-wrap.strip { display: flex; flex-direction: row; align-items: center;
+      gap: 14px; margin-bottom: 18px; background: var(--surface-2);
+      border-radius: 18px; padding: 12px 14px; }
+  .qz-score-wrap.strip .qz-score .big { font-size: 36px; }
+  .qz-score-wrap.strip .qz-score .sofar { display: none; }
+  .qz-score-wrap.strip .qz-marks { flex: 1; gap: 4px; }
+  .st-key-qz_how_m { display: flex !important; margin-top: 24px; gap: 14px !important;
+      background: var(--surface-2); border-radius: 20px; padding: 20px; }
+  .qz-how ol { max-width: none; }
+  .qz-q.xl { font-size: 30px !important; }
+  .qz-q.l { font-size: 26px !important; }
+  .qz-q.m { font-size: 23px !important; }
+  .st-key-qz_tiles_s [data-testid="stHorizontalBlock"] { flex-wrap: nowrap !important; }
+  .st-key-qz_tiles_s [data-testid="stColumn"] { min-width: 0 !important; flex: 1 1 0 !important;
+      width: auto !important; }
+  .qz-grid.l { grid-template-columns: 1fr; }
+  /* An answered tile: its tag under the option, never squeezing it. */
+  .qz-tile { grid-template-columns: 30px minmax(0, 1fr); gap: 2px 12px; }
+  .qz-tile .qz-key { width: 30px; height: 30px; }
+  .qz-tile.tagged .qz-key { grid-row: span 2; }
+  .qz-tile .tag { grid-column: 2; font-size: 13px; white-space: normal; }
+  .qz-tile, [data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"] {
+      min-height: 72px; padding: 12px 16px !important; }
+  .qz-opt, [data-testid="stMain"] [class*="st-key-qz_tiles_"] [data-testid="stBaseButton-secondary"] p {
+      font-size: 19px !important; }
+  /* Next right under the clause link: its 44px box is the only space */
+  [class*="st-key-qz_fb_"] { flex-direction: column !important; align-items: stretch !important;
+      gap: 0 !important; }
+  /* the desktop's 320px basis is a width; in a column it became a height */
+  [class*="st-key-qz_fb_"] > :first-child { flex: 0 0 auto; }
+  [class*="st-key-qz_fb_"] .st-key-qz_next,
+  [class*="st-key-qz_fb_"] .st-key-qz_next [data-testid^="stBaseButton"] { width: 100% !important; }
+}
+
+/* REDUCED MOTION: nothing moves. The stitch is drawn, the needle hidden,
+   the stars still. */
+/* ------------------------------------------------------ wide screens */
+/* From 1280px the content grows with the window: 1240px, 1440px from
+   1600px, 1600px from 1920px, never nearer than 48px to its edge. The
+   type and the art grow with it (the art to 40% of the content). Reading
+   text stays near 75 characters a line: the extra width goes to the
+   lotus column and to "This round". --cw is the content's width now; the
+   stitch is drawn to it, as the locked design drew it to 1160px. */
+/* The stitch is drawn to the content's width (--cw) wherever it shows: a
+   fixed 850px crossed the lede once the text column narrowed (768px,
+   1024px). */
+:root { --cw: min(var(--w), calc(100vw - 2 * var(--g))); }
+@media (min-width: 641px) {
+  .bfa-sew.home { width: calc(var(--cw) * 1.138);
+      margin-left: calc(var(--cw) * -.569); bottom: calc(var(--cw) * -.159); }
+  .bfa-sew.faq { width: calc(var(--cw) * .733);
+      margin-left: calc(var(--cw) * -.181); bottom: calc(var(--cw) * .047); }
+  .bfa-sew.quiz { width: calc(var(--cw) * .716);
+      margin-left: calc(var(--cw) * -.164); bottom: calc(var(--cw) * .005); }
+}
+/* Below 1280px the lede's box reaches the band's middle: the FAQ's and
+   the quiz's stitch starts at the column gap, behind the photo. */
+@media (min-width: 641px) and (max-width: 1279px) {
+  .bfa-sew.faq, .bfa-sew.quiz { margin-left: 0; }
+}
+@media (min-width: 1280px) {
+  :root { --w: 1240px; --g: 48px; --lotus-w: 210px; }
+  .bfa-hero .bfa-h1, .bfa-hero h1, .bfa-hero.faq h1, .bfa-hero.quiz h1 {
+      font-size: var(--h1-wide) !important; }
+  .bfa-lede, .bfa-hero.faq .bfa-lede, .bfa-hero.quiz .bfa-lede {
+      font-size: clamp(20px, 1.3vw, 24px) !important; }
+  .bfa-h2, [data-testid="stMarkdownContainer"] h2.bfa-h2 {
+      font-size: clamp(40px, 2.6vw, 56px) !important; }
+  /* the band's own spacing grows with it, so the stitch keeps its
+     distance from the art (the locked paddings, at 1184px of content) */
+  .bfa-hero-in { padding: calc(var(--cw) * .034) var(--g) calc(var(--cw) * .127); }
+  .bfa-hero.faq .bfa-hero-in {
+      padding: calc(var(--cw) * .03) var(--g) calc(var(--cw) * .074); }
+  .bfa-hero.quiz .bfa-hero-in {
+      padding: calc(var(--cw) * .02) var(--g) calc(var(--cw) * .041); }
+  .bfa-hero-art { max-width: calc(var(--cw) * .4); }
+  .bfa-hero.faq .bfa-hero-art { max-width: calc(var(--cw) * .345); }
+  .bfa-hero.quiz .bfa-hero-art { max-width: calc(var(--cw) * .31); }
+  /* An open FAQ answer: 75 characters at most; the lotus column is the
+     rest, the lotus centred in it. */
+  .st-key-faq_list [data-testid="stExpanderDetails"] { font-size: 17px;
+      --side: max(33%, calc(100% - 118px - 75ch));
+      padding-right: calc(var(--side) + 28px) !important;
+      min-height: calc(var(--lotus-w) + 26px); }
+  .st-key-faq_list [data-testid="stExpanderDetails"]::after {
+      width: var(--lotus-w);
+      right: calc(var(--side) / 2 - var(--lotus-w) / 2 + 14px); }
+  /* The quiz: the question and its explanation keep their measure;
+     "This round" takes the rest. */
+  .st-key-quiz > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:first-child {
+      flex: 0 1 820px !important; width: auto !important; min-width: 0; }
+  .st-key-quiz > [data-testid="stLayoutWrapper"] > [data-testid="stHorizontalBlock"] > [data-testid="stColumn"]:last-child {
+      flex: 1 1 0 !important; width: auto !important; min-width: 0; }
+  .qz-exp { max-width: 75ch; }
+}
+@media (min-width: 1600px) {
+  :root { --w: 1440px; --lotus-w: 250px; }
+  /* body text 18px */
+  .st-key-faq_list [data-testid="stExpanderDetails"],
+  .st-key-faq_list .bfa-answer, .st-key-faq_list .bfa-faq-en, .qz-exp,
+  .bfa-tile-body:not(.sm), .qz-hint p, .bfa-excerpt, .bfa-answer-en,
+  .bfa-faq-q.en, .bfa-faq-q.bn { font-size: 18px !important; }
+}
+@media (min-width: 1920px) {
+  :root { --w: 1600px; --lotus-w: 280px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  .bfa-sew-mask { stroke-dashoffset: 0; }
+  .bfa-needle { display: none; }
+}

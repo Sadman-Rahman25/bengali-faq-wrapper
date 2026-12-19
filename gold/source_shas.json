@@ -1,0 +1,151 @@
+{
+ "about": "The text each gold-cited chunk had when gold facts were quoted from it: sha256 of display_text, as the manifest records it. validate_gold.py compares the current text with this and reports drift. Written by validate_gold.py --accept-drift after a person has re-read a changed chunk -- never by dedupe.py, which rewrites the manifest on every rebuild (QA hunt 2026-11-24, BUG-22). Initial values: each chunk's sha in the first committed manifest that records it (commit in 'since').",
+ "chunks": {
+  "dabi_2025_0003": {
+   "sha256": "8b5802a947f8d0cb04a0da0c61a63d99de302a1321f9b86e46e0df2367d1e59e",
+   "since": "76a920e"
+  },
+  "dabi_2025_0010": {
+   "sha256": "526677a6bb9dbbd21139fbe941ce20f33757de16e14e1d3a5a2446ad19f2104f",
+   "since": "accepted",
+   "accepted_by": "Pilot review",
+   "accepted_on": "2026-12-17"
+  },
+  "dabi_2025_0011": {
+   "sha256": "6457d48168e467adc65d2d7f165065849e67fd636d1ccd2a1f0e5ac341ffd8ba",
+   "since": "76a920e"
+  },
+  "dabi_2025_0014": {
+   "sha256": "3c80619e3abf2212f7e9faa9985f89cee49bdf5db301d2bac7c1f915461367d5",
+   "since": "76a920e"
+  },
+  "dabi_2025_0017": {
+   "sha256": "b18a16682b739c6fe0778746e1cc04bb6d11dc081093166bf14638decec0a4ba",
+   "since": "76a920e"
+  },
+  "dabi_2025_0033": {
+   "sha256": "b6d0259143ce1e5f9204fcfee9e99474c52f62e0597c88540f0306f9761e008d",
+   "since": "76a920e"
+  },
+  "dabi_2025_0037": {
+   "sha256": "5f79aca08429050c3d66975482e6e9bf85ab214f534bec0273f2cd3a5c4f89ba",
+   "since": "76a920e"
+  },
+  "dabi_2025_0136": {
+   "sha256": "5a40342e6da77687190617c416a67ec286565cf32da62fdfb2bc6a5b36a99106",
+   "since": "76a920e"
+  },
+  "dabi_2025_0186": {
+   "sha256": "4c131c088c4593c48f3d1dbdd8be546d9083d7c7b4a16e5dfb6aad14d712ce57",
+   "since": "76a920e"
+  },
+  "dabi_2025_0198": {
+   "sha256": "39f3077fc3c5d8069360d7eed621627c304fe05da2248dd3a4f78ee93fd4c932",
+   "since": "76a920e"
+  },
+  "dabi_2025_0199": {
+   "sha256": "a1c5cf10e9c1afff37f597a288433c645c837268d79b799b59a63e7d902e4387",
+   "since": "76a920e"
+  },
+  "dabi_2025_0201": {
+   "sha256": "fcce7108c871de5fc4e4539ddc711fae13659b5654409d6f1babb4a38e6ededd",
+   "since": "76a920e"
+  },
+  "dabi_2025_0202": {
+   "sha256": "9057dd22b39c0bb0fb6739c4b1e1cf7a45780ff710a2352a55af4d3dc245d0e3",
+   "since": "76a920e"
+  },
+  "dabi_2025_0204": {
+   "sha256": "496dc5a4398ebdec1f88d548e87c105af6df5947efb43f196f44fd1f21603345",
+   "since": "76a920e"
+  },
+  "dabi_2025_0205": {
+   "sha256": "265aa1a4fbc8b5a31a37431f0015bed07dd20eeb3dc794476ac9d7f91068a92e",
+   "since": "76a920e"
+  },
+  "dabi_2025_0212": {
+   "sha256": "70dd060808777d1f303103aa7a4f113a1aab0e0fbecc7e95637e8970dd832ad0",
+   "since": "76a920e"
+  },
+  "dabi_2025_0236": {
+   "sha256": "e4eac4e6d087a2713e5d8879ffb0db1a7d555247d1e73a6298f19bcbc844abe1",
+   "since": "76a920e"
+  },
+  "dabi_2025_0247": {
+   "sha256": "23f0d9db79e6e5877bb29ec42802b170e5b89dbe87e040056d371b43586ac708",
+   "since": "76a920e"
+  },
+  "dabi_2025_0326": {
+   "sha256": "da4f0c8157932a18377b1deea1e34d26dade78cb00730f53386cb9e76e87326b",
+   "since": "76a920e"
+  },
+  "livestock_grow_2026_0003": {
+   "sha256": "6d00169b59b60119fa0c3430e665e004a73dd7475388310e4439bdc2e9f4407c",
+   "since": "76a920e"
+  },
+  "livestock_grow_2026_0007": {
+   "sha256": "ea3390ecf94c2005d06d36e8e5f1dba65c4b9328447bcd9bb58b7d9d133ceca8",
+   "since": "76a920e"
+  },
+  "livestock_grow_2026_0011": {
+   "sha256": "ef07eae0d46901052a21b0f9e1b221d0a50deb685770bc33cfbf8e7845ddab97",
+   "since": "76a920e"
+  },
+  "livestock_grow_2026_0014": {
+   "sha256": "2e66c0fdbfec61a40eb302d442359d8b687932a20ce3574d705d93f839d389e2",
+   "since": "76a920e"
+  },
+  "livestock_grow_2026_0017": {
+   "sha256": "7a44f16eadbd88a2187d4a3ed2e6cd17983249f68168727dccb79c76e9c3b73f",
+   "since": "76a920e"
+  },
+  "livestock_grow_2026_0021": {
+   "sha256": "3bf00dd003d5c6cf9f4c89dcef83374a1908e39e1775c83aa3f2630fcff1a88f",
+   "since": "76a920e"
+  },
+  "livestock_grow_2026_0029": {
+   "sha256": "eb4e95a77ad21625b3956e0412f4ddafbb25c4c1c4d2b5a0b6e1167fcd51cfde",
+   "since": "76a920e"
+  },
+  "progoti_0016_p1": {
+   "sha256": "64b56a96c5ba581ba55d363f6089441b22e9a8ad1f0fab675213d8179b353624",
+   "since": "76a920e"
+  },
+  "progoti_0016_p2": {
+   "sha256": "bbfb3afdfb459b0e554c6cb675633f225c9a38d33a5ab00b660175d0a21704ad",
+   "since": "76a920e"
+  },
+  "progoti_0016_p3": {
+   "sha256": "afc959140638b54a85027ff79bf67482c2bf127e61816e08f7e6e82f53db302d",
+   "since": "76a920e"
+  },
+  "progoti_0021": {
+   "sha256": "1075bc4850f97f300d9e109ec59ce9a6499de91d4f1a3cead3f5f57728fd058e",
+   "since": "76a920e"
+  },
+  "progoti_0024": {
+   "sha256": "b18a16682b739c6fe0778746e1cc04bb6d11dc081093166bf14638decec0a4ba",
+   "since": "76a920e"
+  },
+  "progoti_0044": {
+   "sha256": "98eefba1f5bcdf4cb61f96f7ff0d8725ca85374433dec33d6ecc9852154af140",
+   "since": "76a920e"
+  },
+  "progoti_0056": {
+   "sha256": "0daa32b4f652087a03e5836f9c2ad3c508e6152028fc5f8ea03b34c52b4c1958",
+   "since": "76a920e"
+  },
+  "progoti_0062": {
+   "sha256": "507a3067a07d12e45c6f251ce46629bcf2a6ab51c9dd2189362fa8967dc3b22b",
+   "since": "76a920e"
+  },
+  "progoti_0152": {
+   "sha256": "d3a3807f1171a5500d0902eac34607e762559f735621a1742643ec454df444ae",
+   "since": "76a920e"
+  },
+  "progoti_0275": {
+   "sha256": "60862cb1d86467ba5898dfa6015dfa6b2ea2476975e3fcfcc6ae09c1d29ee8ab",
+   "since": "76a920e"
+  }
+ }
+}
