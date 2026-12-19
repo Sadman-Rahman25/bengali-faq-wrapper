@@ -297,6 +297,12 @@ The RAG repo moved on after a63ed69; these commits are now in the wrapper:
 - 7579ede: the BRAC logo / app name opens the Ask page
   (`tests/test_logo_home.py`).
 The CDO rename (2026-12-18) changed the English of F-27, F-33, F-37, F-38,
-F-39 and F-41, so their English approvals no longer match: English mode
-shows those 6 in Bengali until a person approves them again
-(`python faq.py approve F-27 --by "Pilot review" --en`, ...).
+F-39 and F-41; the owner re-approved their English the same day
+("Pilot review"), so all 48 show in both languages.
+
+## The repo (2026-12-19)
+
+Private: github.com/Sadman-Rahman25/bengali-faq-wrapper (the owner chose a
+private repo; the deploy bundle carries the manual text). `.env`,
+`.streamlit/secrets.toml` and `out/` are ignored; the deploy bundle's FAQ
+vectors (`deploy/out/faq_match/*.npz`) are tracked, other `*.npz` are not.
