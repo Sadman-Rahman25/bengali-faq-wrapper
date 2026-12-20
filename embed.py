@@ -326,6 +326,8 @@ BANGLISH = {
     "sadharon": "সাধারণ", "shadharon": "সাধারণ",
     "shonchoi": "সঞ্চয়", "sonchoy": "সঞ্চয়", "sanchay": "সঞ্চয়",
     "upor": "উপর", "opor": "উপর",
+    # the guarantor, typed in the FAQ search and in questions (2026-12-20)
+    "jamindar": "জামিনদার", "jamindr": "জামিনদার", "jamin": "জামিন",
     # `loan` is already above; `lon` is the spelling that the genitive
     # `loner` strips to. Without it CHANGE 2's stemming cannot reach the
     # stem, because the table romanises it "loan" and the inflected form

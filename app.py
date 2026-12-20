@@ -39,6 +39,7 @@ Run:
 """
 
 import html
+import functools
 import json
 import os
 import re
@@ -1927,13 +1928,98 @@ def search_form(s):
     return canon(_ZERO_WIDTH.sub("", s or "")).casefold()
 
 
+@functools.lru_cache(maxsize=1)
+def _search_names():
+    """{latin name or word: (its Bengali forms)} for the FAQ search, from
+    the data the word match already owns: the registry glossary (programmes,
+    products, roles), the registry's products (English names and Latin
+    aliases) and the Banglish function-word table. No literal here."""
+    import embed
+    import registry
+    names = {}
+
+    def add(latin, *bn):
+        latin = search_form(latin).strip()
+        if latin and latin.isascii():
+            names.setdefault(latin, set()).update(
+                search_form(b).strip() for b in bn if b and b.strip())
+    for k, v in embed.registry_glossary().items():
+        add(k, v)
+    for prod in registry.load().products:
+        alts = [prod.get("name_en", "").split("/")[0],
+                prod.get("name_en_gloss", "")]
+        alts += (prod.get("aliases") or "").split(";")
+        for a in alts:
+            add(a, prod["name_bn"])
+    for k, v in embed.BANGLISH.items():
+        add(k, v)
+    return {k: tuple(sorted(v)) for k, v in names.items()}
+
+
+@functools.lru_cache(maxsize=1)
+def _name_patterns():
+    """{Bengali programme or product name: its productmatch pattern}. A
+    search for a programme must not find its name inside another word:
+    দাবি is also the "claim" in বিমাদাবি, so a substring search for the Dabi
+    programme listed the insurance-claim answers too (productmatch's own
+    guard, BUG-37)."""
+    import productmatch as pm
+    pats = dict(pm.PROGRAMMES)
+    out = {search_form(bn): pats[k]
+           for k, (bn, _a) in pm.PROGRAMME_NAMES.items() if k in pats}
+    for _key, name_bn, _alias, pat in pm.NAMED:
+        out.setdefault(search_form(name_bn), pm.compile_pat(pat))
+    return out
+
+
+def _matcher(alt):
+    return _name_patterns().get(alt, alt)
+
+
+def faq_search_groups(query):
+    """The search as groups of alternatives, one group per word or name.
+
+    A FIELD OFFICER TYPES SHORT AND IN ANY SCRIPT (2026-12-20). The search
+    compared each word literally, so on the Bangla page "dabi" found
+    nothing, "sadhin", "kisti" or "jamindar" found nothing on either page,
+    and a half-typed name ("prog", "tech") found only answers that happen to
+    hold those letters. Now a Latin name or word also stands for its
+    Bengali form (_search_names), a multi-word name ("wash loan") is one
+    group, and a Latin word of 3 letters or more that only begins a known
+    name ("dab", "prog", "sadh") stands for every name it begins. A
+    programme or product name is matched by its productmatch pattern, not
+    as a substring (_name_patterns).
+    -> [tuple of alternatives]"""
+    names = _search_names()
+    words = search_form(query).split()
+    groups, i = [], 0
+    while i < len(words):
+        for size in (4, 3, 2, 1):
+            phrase = " ".join(words[i:i + size])
+            if size > 1 and (i + size > len(words) or phrase not in names):
+                continue
+            alts = {phrase, *names.get(phrase, ())}
+            if size == 1 and phrase.isascii() and len(phrase) >= 3 \
+                    and phrase not in names:
+                for k, bn in names.items():
+                    if k.startswith(phrase):
+                        alts.update((k, *bn))
+            groups.append(tuple(_matcher(a) for a in alts))
+            i += size
+            break
+    return groups
+
+
 def faq_matches(row, v, query):
-    """Every word of the search is in the question or the answer -- as
-    shown, or in the reviewed Bengali, so a Bengali search finds an answer
-    on the English page too. Both sides in search_form(). -> bool"""
+    """Every word or name of the search is in the question or the answer --
+    as shown, or in the reviewed Bengali, so a Bengali search finds an
+    answer on the English page too -- in any of its forms
+    (faq_search_groups). Both sides in search_form(). -> bool"""
     text = search_form(" ".join((row["question_bn"], row["answer_bn"],
                                  v["question"], v["answer"])))
-    return all(w in text for w in search_form(query).split())
+    return all(any(a.search(text) if hasattr(a, "search") else a in text
+                   for a in alts)
+               for alts in faq_search_groups(query))
 
 
 def render_attachment(v, lang, where):

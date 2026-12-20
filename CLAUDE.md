@@ -121,6 +121,17 @@ most CHAT_FIRST_MODEL_WAIT_S (20 s) for a per-minute limit, the last
 CHAT_RATE_LIMIT_WAIT_S (60 s). "Paused" only when none can answer; meta
 `fallback_from` records a hand-over.
 
+THE FAQ SEARCH BOX (2026-12-20). It compared each word literally: on the
+Bangla page "dabi" found nothing, Banglish ("kisti", "jamindar") found
+nothing, a half-typed name found only stray letter matches. Now
+`app.faq_search_groups`: a Latin name or word also stands for its Bengali
+form (registry glossary, registry products' names and aliases, embed.BANGLISH
+-- no literals), multi-word names are one group, a Latin word of 3+ letters
+that only begins a known name stands for every name it begins ("dab",
+"prog", "sadh"), and programme / product names match by their productmatch
+pattern, so "dabi" no longer finds বিমাদাবি. Every word must still match.
+`tests/test_faq_search.py`.
+
 Around it, unchanged: the reviewed FAQ and the answer cache first
 (app.ask); the registry's status in the prompt and its rules on the reply
 (with the cited passages); the post-filter and forbidden figures after.
