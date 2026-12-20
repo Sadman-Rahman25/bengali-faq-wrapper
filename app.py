@@ -1279,9 +1279,11 @@ def main():
     # laid over them (theme.css .st-key-go_home), not a link: a link would
     # reload the page and start a new session, losing the language and
     # theme. Its label is what a screen reader announces.
+    # THE START OF THE ASK PAGE (2026-12-20): with an answer on screen the
+    # click did nothing -- the Ask tab was already open. Now it also forgets
+    # the question, so the welcome card (the hero) shows, as on first load.
     st.button(f'{t("logo_alt", lang)} {t("title", lang)}', key="go_home",
-              on_click=ui_parts.goto, args=("tab_ask", lang),
-              type="tertiary")
+              on_click=go_home, args=(lang,), type="tertiary")
 
     # Corpus and evaluation figures: developer information only.
     cards = stat_cards() if DEV else []
@@ -1378,6 +1380,15 @@ def submitted():
         return
     st.session_state["asked"] = q
     st.session_state["_submits"] = st.session_state.get("_submits", 0) + 1
+
+
+def go_home(lang):
+    """The logo or the app's name: the Ask page as it first opens -- the
+    welcome card, no question, an empty box. The language and theme stay,
+    and so do the cached answers (asking the same again costs nothing)."""
+    ui_parts.goto("tab_ask", lang)
+    st.session_state["asked"] = ""
+    st.session_state["q"] = ""
 
 
 def edit_question():

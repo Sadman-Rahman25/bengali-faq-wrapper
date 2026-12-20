@@ -323,6 +323,8 @@ The RAG repo moved on after a63ed69; these commits are now in the wrapper:
   from RAG with its approval ("Pilot review", 2026-12-10).
 - 7579ede: the BRAC logo / app name opens the Ask page
   (`tests/test_logo_home.py`).
+  Since 2026-12-20 (`app.go_home`) it also clears the question, so from an
+  answer it shows the welcome card (hero) again; cached answers are kept.
 The CDO rename (2026-12-18) changed the English of F-27, F-33, F-37, F-38,
 F-39 and F-41; the owner re-approved their English the same day
 ("Pilot review"), so all 48 show in both languages.
