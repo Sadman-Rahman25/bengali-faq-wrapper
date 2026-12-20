@@ -63,7 +63,8 @@ def _search(query, lang):
     rows = faq.shown(faq.load())
     manuals = app.manifest()[1]
     views = [(r, faq.view(r, lang, manuals)) for r in rows]
-    return {r["id"] for r, _v in app.faq_search(views, query, rows)}
+    got, heading = app.faq_search(views, query, rows, lang)
+    return {r["id"] for r, _v in got}, heading
 
 
 def _section(key):
@@ -76,19 +77,43 @@ def test_part_of_a_section_name_shows_that_section_in_any_case():
     """The owner typed "Fo" and got 43 of 48: every answer with "for"."""
     for lang in ("en", "bn"):
         for q in ("Fo", "fo", "FORMS", "forms"):
-            assert _search(q, lang) == _section("forms"), (q, lang)
-        assert _search("sav", lang) == _section("savings")
-        assert _search("Dabi", lang) == _section("dabi")
-        assert _search("PROG", lang) == _section("progoti")
+            assert _search(q, lang)[0] == _section("forms"), (q, lang)
+        assert _search("sav", lang)[0] == _section("savings")
+        assert _search("Dabi", lang)[0] == _section("dabi")
+        assert _search("PROG", lang)[0] == _section("progoti")
 
 
-def test_a_name_finds_the_questions_that_hold_it():
+def test_the_heading_names_the_section_or_the_search():
+    assert _search("fo", "en")[1] == "Forms"
+    assert _search("pro", "en")[1] == "Progoti · Procedures"
+    assert _search("sadhin", "en")[1] == "Questions with “sadhin”"
+    assert _search("fo", "bn")[1] == app.t("filter_forms", "bn")
+
+
+def test_otherwise_the_question_titles_in_either_language():
     for lang in ("en", "bn"):
-        assert _search("sadhin", lang) == _search("SADHIN", lang) != set()
-        assert _search("F-48", lang) == {"F-48"}
+        ids, _h = _search("sadhin", lang)
+        assert ids and ids == _search("SADHIN", lang)[0]
+        assert _search("F-48", lang)[0] == {"F-48"}
+        assert not _search("zzzqqq", lang)[0]
 
 
-def test_the_answers_are_searched_only_when_no_question_holds_it():
-    for lang in ("en", "bn"):
-        assert _search("jamindar", lang)          # only in the answers
-        assert not _search("zzzqqq", lang)
+def test_the_page_shows_the_search_heading():
+    """On the page itself: typing "fo" leaves only Forms, headed "Forms"."""
+    import tempfile
+    from streamlit.testing.v1 import AppTest
+    d = Path(tempfile.mkdtemp())
+    (d / "s.py").write_text(
+        "import os, sys\n"
+        f"sys.path.insert(0, {str(ROOT)!r})\n"
+        f"os.chdir({str(ROOT)!r})\n"
+        "import app, quiz_app, streamlit as st\n"
+        "quiz_app.render_quiz = lambda lang: None\n"
+        "st.session_state.setdefault('lang', 'en')\n"
+        "app.main()\n", encoding="utf-8")
+    at = AppTest.from_file(str(d / "s.py"), default_timeout=120).run()
+    at.text_input(key="faq_q").set_value("fo").run()
+    assert not at.exception, at.exception
+    md = "\n".join(m.value for m in at.markdown)
+    assert ">Forms</h2>" in md
+    assert "1 of the 48 checked answers" in md

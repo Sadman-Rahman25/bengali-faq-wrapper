@@ -600,6 +600,9 @@ STRINGS = {
                "সাথে মিলিয়ে দেখেছেন।")},
     # The heading over the list when the All pill is on (2026-12-10).
     "faq_list_all": {"en": "All questions", "bn": "সব প্রশ্ন"},
+    # the FAQ list's heading while a search is on (app.faq_search)
+    "faq_search_heading": {"en": "Questions with “{q}”",
+                           "bn": "“{q}” আছে এমন প্রশ্ন"},
     "faq_empty": {"en": "No reviewed answers yet.",
                   "bn": "এখনো কোনো যাচাই করা উত্তর নেই।"},
     "faq_cat_loan": {"en": "Loans", "bn": "ঋণ"},

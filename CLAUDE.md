@@ -130,13 +130,14 @@ form (registry glossary, registry products' names and aliases, embed.BANGLISH
 that only begins a known name stands for every name it begins ("dab",
 "prog", "sadh"), and programme / product names match by their productmatch
 pattern, so "dabi" no longer finds বিমাদাবি. Every word must still match.
-Same day, the owner: it must work "like Ctrl+F for the sections" -- "Fo"
-had shown 43 of 48 (every answer with "for"). `app.faq_search`, case never
-matters: (1) a query inside a section's pill name (either language) shows
-that section ("Fo" Forms, "lo" Loans, "pro" Progoti + Procedures; from 4
-letters, questions whose words begin with it are added); (2) else the
-questions (id, English, Bangla, with the Latin-name forms above); (3) only
-if no question holds it, the answers. `tests/test_faq_search.py`.
+Same day, the owner: "just make it Ctrl+F type, don't make it complex; the
+name of the section should also change" -- "Fo" had shown 43 of 48.
+`app.faq_search(views, query, rows, lang)`, case never matters: (1) text
+inside a section's pill name (either language) shows those sections and the
+heading names them ("fo" -> Forms, "pro" -> "Progoti · Procedures"); (2)
+otherwise the questions whose id or title (English or Bangla) holds it,
+heading 'Questions with "..."'. Answers are not searched.
+`tests/test_faq_search.py`.
 
 Around it, unchanged: the reviewed FAQ and the answer cache first
 (app.ask); the registry's status in the prompt and its rules on the reply

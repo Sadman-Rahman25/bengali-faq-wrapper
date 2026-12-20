@@ -1876,8 +1876,9 @@ def render_faq(lang):
         manuals = manifest()[1]
         views = [(r, faq.view(r, lang, manuals)) for r in rows
                  if ui_parts.faq_keep(r, pick)]
+        heading = ui_parts.faq_list_heading(pick, lang)
         if (query or "").strip():
-            views = faq_search(views, query, rows)
+            views, heading = faq_search(views, query, rows, lang)
             if not views:
                 st.markdown(f'<div class="bfa-sub">'
                             f'{esc(t("faq_no_match", lang, q=query.strip()))}'
@@ -1897,7 +1898,7 @@ def render_faq(lang):
             # Forms is one flat list under its own name.
             if views:
                 st.markdown(f'<h2 class="bfa-h2 bfa-sec sm faq">'
-                            f'{esc(ui_parts.faq_list_heading(pick, lang))}'
+                            f'{esc(heading)}'
                             '</h2>', unsafe_allow_html=True)
             if pick in ("all", None, *ui_parts.PROGRAMMES):
                 for cat in faq.CATEGORIES:
@@ -2018,50 +2019,31 @@ def faq_title_text(row, v):
                                  v["question"])))
 
 
-def faq_search(views, query, rows):
-    """The FAQ search box, like Ctrl+F over the list (the owner, 2026-12-20:
-    "when I type a name or part of the section name, the section should
-    show, in any case"). Case never matters. In order:
+def faq_search(views, query, rows, lang):
+    """The FAQ search box: Ctrl+F over the list, nothing cleverer (the
+    owner, 2026-12-20: "just make it Ctrl+F type, don't make it complex;
+    the name of the section should also change"). Case never matters.
 
-    1. THE SECTIONS. A query found in a section's name -- the pills: Dabi,
-       Progoti, Loans ... Forms, in English or Bangla -- shows that
-       section: "Fo" shows Forms, "lo" Loans, "pro" Progoti and
-       Procedures. From 4 letters on, questions whose own words begin with
-       the query are added ("loan" also finds a loan question filed under
-       Insurance).
-    2. THE QUESTIONS. Otherwise, every question whose id or text -- English
-       or Bangla -- holds the query, as typed or as a Latin name's Bengali
-       form ("sadhin", "dabi", "kisti"; faq_search_groups).
-    3. THE ANSWERS. Only when no question holds it, the answers are
-       searched the same way ("jamindar"), so a search is never empty when
-       an answer has the word.
-
-    Before 2026-12-20 the answers were searched first and every word
-    anywhere counted, so "Fo" showed 43 of 48 (any answer with "for").
-    -> [(row, view)]"""
+    1. The text is part of a section's name -- a pill, in English or
+       Bangla: "fo" Forms, "lo" Loans, "da" Dabi, "pro" Progoti and
+       Procedures -- so those sections are shown, as if their pills were
+       clicked, and the heading names them.
+    2. Otherwise the questions whose number or title (English or Bangla)
+       holds the text are shown, under the heading 'Questions with "..."'.
+    Answers are not searched: only what the list shows.
+    -> ([(row, view)], heading)"""
     q = search_form(query).strip()
-    if not q:
-        return views
     keys = [k for k in ui_parts.faq_filters(rows) if k != "all"]
     hit = [k for k in keys
            if any(q in search_form(lbl) for lbl in (
-               k, ui_parts.faq_filter_label(k, "en"),
+               ui_parts.faq_filter_label(k, "en"),
                ui_parts.faq_filter_label(k, "bn")))]
     if hit:
-        word = re.compile(r"(?<!\w)" + re.escape(q)) if len(q) >= 4 else None
-        return [(r, v) for r, v in views
-                if any(ui_parts.faq_keep(r, k) for k in hit)
-                or (word and word.search(faq_title_text(r, v)))]
-    groups = faq_search_groups(query)
-
-    def holds(text):
-        return q in text or all(
-            any(a.search(text) if hasattr(a, "search") else a in text
-                for a in alts) for alts in groups)
-    titles = [(r, v) for r, v in views if holds(faq_title_text(r, v))]
-    if titles:
-        return titles
-    return [(r, v) for r, v in views if faq_matches(r, v, query)]
+        return ([(r, v) for r, v in views
+                 if any(ui_parts.faq_keep(r, k) for k in hit)],
+                " · ".join(ui_parts.faq_filter_label(k, lang) for k in hit))
+    return ([(r, v) for r, v in views if q in faq_title_text(r, v)],
+            t("faq_search_heading", lang, q=query.strip()))
 
 
 def faq_matches(row, v, query):
