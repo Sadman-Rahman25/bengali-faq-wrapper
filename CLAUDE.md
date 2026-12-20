@@ -112,6 +112,15 @@ citations are de-duplicated; the prompt lists Banglish question words
 (kader = whom, not a name); eval rows save labels_inferred.
 Still model-level: WASH term tiers shifted by one (M-002.banglish).
 
+A FALLBACK MODEL (2026-12-20). The owner's test showed "Live answers are
+paused": the one model's Groq limit had been reached. Groq's free limits are
+per model, so app.ask now tries chat_engine.MODEL, then each of
+chat_engine.FALLBACK_MODELS (`BFA_CHAT_FALLBACK`, default
+`openai/gpt-oss-20b`), each with its own budget check; the first waits at
+most CHAT_FIRST_MODEL_WAIT_S (20 s) for a per-minute limit, the last
+CHAT_RATE_LIMIT_WAIT_S (60 s). "Paused" only when none can answer; meta
+`fallback_from` records a hand-over.
+
 Around it, unchanged: the reviewed FAQ and the answer cache first
 (app.ask); the registry's status in the prompt and its rules on the reply
 (with the cited passages); the post-filter and forbidden figures after.

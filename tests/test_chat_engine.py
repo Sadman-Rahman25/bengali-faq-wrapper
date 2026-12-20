@@ -157,6 +157,13 @@ def groq(system, user, cache_system, key, state, max_tokens=None,
          reasoning_effort=None):
     with open(os.environ["CH_LOG"], "a", encoding="utf-8") as f:
         f.write(system[:40] + "\\n")
+    pin = generate._STATE.get("pin")
+    with open(os.environ["CH_LOG"], "a", encoding="utf-8") as f:
+        f.write("MODEL " + str(pin) + "\\n")
+    if CASE == "first_limited" and pin == app.chat_engine.MODEL:
+        raise generate.ProviderError(
+            "every model failed; tried [{{'status': 429, 'daily': True}}] "
+            "tokens per day (TPD)")
     if CASE == "limit":
         raise generate.ProviderError(
             "every model failed; tried [{{'status': 429, 'daily': True}}] "
@@ -227,6 +234,20 @@ def test_the_page_says_paused_when_groq_is_out_of_quota():
     at, md, _log = _page("limit")
     assert not at.exception, at.exception
     assert app.t("limit_reached", "en") in md
+
+
+def test_a_used_up_model_hands_over_to_the_fallback():
+    """2026-12-20: the owner saw "Live answers are paused". Groq's limits are
+    per model, so the fallback answers instead."""
+    import app
+    assert chat_engine.FALLBACK_MODELS
+    at, md, log = _page("first_limited")
+    assert not at.exception, at.exception
+    assert "CHAT ANSWER about BRAC." in md
+    assert app.t("limit_reached", "en") not in md
+    tried = [ln[6:] for ln in log.splitlines() if ln.startswith("MODEL ")]
+    assert tried[0] == chat_engine.MODEL
+    assert tried[-1] == chat_engine.FALLBACK_MODELS[0]
 
 
 # ------------------------------------------------ the hybrid (2026-12-15)

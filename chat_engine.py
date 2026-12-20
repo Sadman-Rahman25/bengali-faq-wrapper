@@ -55,6 +55,12 @@ import generate
 
 PROVIDER = os.environ.get("BFA_CHAT_PROVIDER", "groq").strip().lower()
 MODEL = os.environ.get("BFA_CHAT_MODEL", "openai/gpt-oss-120b").strip()
+# WHEN MODEL'S LIMIT IS REACHED (2026-12-20: the owner's test showed "Live
+# answers are paused" with no other way to answer). Groq's free limits --
+# 8,000 tokens a minute, 200,000 a day -- are per MODEL, so another model has
+# its own. These are tried in order after MODEL; empty turns it off.
+FALLBACK_MODELS = tuple(m.strip() for m in os.environ.get(
+    "BFA_CHAT_FALLBACK", "openai/gpt-oss-20b").split(",") if m.strip())
 MAX_TOKENS = 1500
 EXCERPT_CHUNKS = 3          # passages sent with the question
 EXCERPT_CHARS = 4500        # ~1,750 tokens of Bengali (generate.CHARS_PER_TOKEN)

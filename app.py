@@ -97,6 +97,9 @@ RATE_LIMIT_WAIT_S = 10
 # "Live answers are paused" for a wait of under a minute (2026-12-15: about
 # one answer in three waited 45-59 s). It waits up to this instead.
 CHAT_RATE_LIMIT_WAIT_S = 60
+# ...but the first model waits only this long when a fallback model
+# (chat_engine.FALLBACK_MODELS, its own limits) can take the question.
+CHAT_FIRST_MODEL_WAIT_S = 20
 # THE WRAPPER'S "INDEX" IS A FILE. There is no vector index: wrapper.py reads
 # the table of contents and then whole sections, both built offline by
 # build_sections.py. This path is what meta rows and the cache key call the
@@ -662,33 +665,47 @@ def ask(question):
     # THE CHAT ENGINE (chat_engine.py): the question alone, to Groq, with a
     # BRAC Microfinance prompt. Its own daily bucket is checked first.
     if ENGINE == "chat":
-        generate.configure(chat_engine.PROVIDER, chat_engine.MODEL,
-                           timeout_s=EXTERNAL_TIMEOUT_S,
-                           wait_budget_s=CHAT_RATE_LIMIT_WAIT_S)
         need = int((len(chat_engine.SYSTEM) + len(question) + 600
                     + chat_engine.EXCERPT_CHARS)
                    / generate.CHARS_PER_TOKEN) + chat_engine.MAX_TOKENS
-        ok, budget_msg = wrapper.budget(chat_engine.PROVIDER,
-                                        chat_engine.MODEL, need)
-        if not ok:
-            return {"id": qid, "chunks": [], "error": budget_msg,
-                    "budget": budget_msg, "limit": True}
-        try:
-            answer, meta = chat_engine.answer(question, lang, qid)
-        except generate.MissingKey as exc:
-            return {"id": qid, "chunks": [], "error": str(exc).splitlines()[0]}
-        except generate.ProviderError as e:
-            if not rate_limited(e):
-                return {"id": qid, "chunks": [], "error": str(e)}
-            return {"id": qid, "chunks": [], "error": str(e),
-                    "budget": str(e), "limit": True}
-        chunks = meta.pop("quote_chunks", [])
-        return _finish(qid, question, answer, meta, chunks,
-                       {"result": f"{meta.get('n_chunks', 0)} manual "
-                                  f"passages sent (chat engine)"},
-                       match_why, gold, fb,
-                       f"chat engine ({chat_engine.PROVIDER}:"
-                       f"{chat_engine.MODEL})")
+        # MODEL first, then each fallback with its own Groq limits
+        # (chat_engine.FALLBACK_MODELS). A model whose day is used up or
+        # that stays rate-limited is passed over; "paused" only when none can
+        # answer. The first model waits less, since another can take over.
+        models = (chat_engine.MODEL,) + tuple(
+            m for m in chat_engine.FALLBACK_MODELS if m != chat_engine.MODEL)
+        limits = []
+        for i, model in enumerate(models):
+            last = i == len(models) - 1
+            ok, budget_msg = wrapper.budget(chat_engine.PROVIDER, model, need)
+            if not ok:
+                limits.append(budget_msg)
+                continue
+            generate.configure(
+                chat_engine.PROVIDER, model, timeout_s=EXTERNAL_TIMEOUT_S,
+                wait_budget_s=(CHAT_RATE_LIMIT_WAIT_S if last
+                               else CHAT_FIRST_MODEL_WAIT_S))
+            try:
+                answer, meta = chat_engine.answer(question, lang, qid)
+            except generate.MissingKey as exc:
+                return {"id": qid, "chunks": [],
+                        "error": str(exc).splitlines()[0]}
+            except generate.ProviderError as e:
+                if not rate_limited(e):
+                    return {"id": qid, "chunks": [], "error": str(e)}
+                limits.append(f"{model}: {e}")
+                continue
+            if i:
+                meta["fallback_from"] = list(models[:i])
+            chunks = meta.pop("quote_chunks", [])
+            return _finish(qid, question, answer, meta, chunks,
+                           {"result": f"{meta.get('n_chunks', 0)} manual "
+                                      f"passages sent (chat engine)"},
+                           match_why, gold, fb,
+                           f"chat engine ({chat_engine.PROVIDER}:{model})")
+        why = "\n".join(limits)
+        return {"id": qid, "chunks": [], "error": why, "budget": why,
+                "limit": True}
 
     # THE SIMPLE ENGINE FIRST (engine.py): the whole manual and the question
     # in one Gemini call. Anything it cannot do -- a refusal for its limits,
