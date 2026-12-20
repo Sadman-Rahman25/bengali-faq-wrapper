@@ -56,3 +56,39 @@ def test_the_programme_is_not_found_inside_an_insurance_claim():
 def test_every_word_still_has_to_match():
     assert _hits("dabi loan koto", "bn") <= _hits("dabi", "bn")
     assert not _hits("dabi zzzqqq", "en")
+
+
+# ------------------------------------- like Ctrl+F over the list (2026-12-20)
+def _search(query, lang):
+    rows = faq.shown(faq.load())
+    manuals = app.manifest()[1]
+    views = [(r, faq.view(r, lang, manuals)) for r in rows]
+    return {r["id"] for r, _v in app.faq_search(views, query, rows)}
+
+
+def _section(key):
+    import ui_parts
+    return {r["id"] for r in faq.shown(faq.load())
+            if ui_parts.faq_keep(r, key)}
+
+
+def test_part_of_a_section_name_shows_that_section_in_any_case():
+    """The owner typed "Fo" and got 43 of 48: every answer with "for"."""
+    for lang in ("en", "bn"):
+        for q in ("Fo", "fo", "FORMS", "forms"):
+            assert _search(q, lang) == _section("forms"), (q, lang)
+        assert _search("sav", lang) == _section("savings")
+        assert _search("Dabi", lang) == _section("dabi")
+        assert _search("PROG", lang) == _section("progoti")
+
+
+def test_a_name_finds_the_questions_that_hold_it():
+    for lang in ("en", "bn"):
+        assert _search("sadhin", lang) == _search("SADHIN", lang) != set()
+        assert _search("F-48", lang) == {"F-48"}
+
+
+def test_the_answers_are_searched_only_when_no_question_holds_it():
+    for lang in ("en", "bn"):
+        assert _search("jamindar", lang)          # only in the answers
+        assert not _search("zzzqqq", lang)

@@ -1877,7 +1877,7 @@ def render_faq(lang):
         views = [(r, faq.view(r, lang, manuals)) for r in rows
                  if ui_parts.faq_keep(r, pick)]
         if (query or "").strip():
-            views = [(r, v) for r, v in views if faq_matches(r, v, query)]
+            views = faq_search(views, query, rows)
             if not views:
                 st.markdown(f'<div class="bfa-sub">'
                             f'{esc(t("faq_no_match", lang, q=query.strip()))}'
@@ -2008,6 +2008,60 @@ def faq_search_groups(query):
             i += size
             break
     return groups
+
+
+def faq_title_text(row, v):
+    """What a person sees of an answer in the list, both languages: its
+    id and its question. search_form(). -> str"""
+    return search_form(" ".join((row["id"], row["question_bn"],
+                                 row.get("question_en") or "",
+                                 v["question"])))
+
+
+def faq_search(views, query, rows):
+    """The FAQ search box, like Ctrl+F over the list (the owner, 2026-12-20:
+    "when I type a name or part of the section name, the section should
+    show, in any case"). Case never matters. In order:
+
+    1. THE SECTIONS. A query found in a section's name -- the pills: Dabi,
+       Progoti, Loans ... Forms, in English or Bangla -- shows that
+       section: "Fo" shows Forms, "lo" Loans, "pro" Progoti and
+       Procedures. From 4 letters on, questions whose own words begin with
+       the query are added ("loan" also finds a loan question filed under
+       Insurance).
+    2. THE QUESTIONS. Otherwise, every question whose id or text -- English
+       or Bangla -- holds the query, as typed or as a Latin name's Bengali
+       form ("sadhin", "dabi", "kisti"; faq_search_groups).
+    3. THE ANSWERS. Only when no question holds it, the answers are
+       searched the same way ("jamindar"), so a search is never empty when
+       an answer has the word.
+
+    Before 2026-12-20 the answers were searched first and every word
+    anywhere counted, so "Fo" showed 43 of 48 (any answer with "for").
+    -> [(row, view)]"""
+    q = search_form(query).strip()
+    if not q:
+        return views
+    keys = [k for k in ui_parts.faq_filters(rows) if k != "all"]
+    hit = [k for k in keys
+           if any(q in search_form(lbl) for lbl in (
+               k, ui_parts.faq_filter_label(k, "en"),
+               ui_parts.faq_filter_label(k, "bn")))]
+    if hit:
+        word = re.compile(r"(?<!\w)" + re.escape(q)) if len(q) >= 4 else None
+        return [(r, v) for r, v in views
+                if any(ui_parts.faq_keep(r, k) for k in hit)
+                or (word and word.search(faq_title_text(r, v)))]
+    groups = faq_search_groups(query)
+
+    def holds(text):
+        return q in text or all(
+            any(a.search(text) if hasattr(a, "search") else a in text
+                for a in alts) for alts in groups)
+    titles = [(r, v) for r, v in views if holds(faq_title_text(r, v))]
+    if titles:
+        return titles
+    return [(r, v) for r, v in views if faq_matches(r, v, query)]
 
 
 def faq_matches(row, v, query):
